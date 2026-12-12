@@ -1,0 +1,2100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f5f6f8" id="metaTheme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Studio-X1">
+<title>Studio-X1 — Tracker Universitario & Appunti</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --bg:#f5f6f8;--panel:#ffffff;--panel2:#f8f9fb;--ink:#202431;--muted:#737989;--line:#e6e8ef;
+  --accent:#6657d9;--soft:#efedff;--green:#218765;--green-soft:#e8f7f1;--amber:#d97706;--amber-soft:#fef3c7;--red:#c34e58;--red-soft:#fff0f1;
+  --shadow:0 1px 4px rgba(24,32,58,.08);
+}
+[data-theme="dark"]{
+  --bg:#11131a;--panel:#191c26;--panel2:#212533;--ink:#eef0f6;--muted:#98a0b3;--line:#2a2f40;
+  --accent:#8274f2;--soft:#282447;--green:#34d399;--green-soft:#132e27;--amber:#fbbf24;--amber-soft:#332814;--red:#f87171;--red-soft:#361b20;
+  --shadow:0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;font-weight:650;background:var(--accent);color:#fff;transition:.15s}
+button:hover{filter:brightness(1.06)}
+button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+button.ghost{background:transparent;color:var(--muted);padding:7px 9px}
+button.danger{background:var(--red-soft);color:var(--red)}
+button.success{background:var(--green-soft);color:var(--green)}
+button.sm{padding:6px 10px;font-size:12px;border-radius:9px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.shell{max-width:1140px;margin:auto;padding:22px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tabs{display:flex;gap:5px;background:var(--panel2);border:1px solid var(--line);padding:5px;border-radius:14px;margin:0 0 22px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{background:transparent;color:var(--muted);padding:9px 15px;white-space:nowrap;border:0}
+.tabs button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.view{display:none}.view.active{display:block}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.metric .label,.muted{color:var(--muted);font-size:13px}
+.metric strong{display:block;font-size:28px;letter-spacing:-1px;margin-top:6px}
+.metric small{color:var(--muted);font-size:12px}
+h2{font-size:18px;letter-spacing:-.4px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+.section-head h2{margin:0}
+.timer{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;margin-top:14px}
+.clock{font-size:clamp(42px,7vw,64px);font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:10px 0 14px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);color:var(--ink);outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+.timer select{max-width:340px}
+.mode-switch{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);padding:4px;border-radius:11px;margin-bottom:12px}
+.mode-switch button{background:transparent;color:var(--muted);padding:6px 12px;font-size:12px;border-radius:8px}
+.mode-switch button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.pomo-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-size:12px}
+.pomo-bar select{width:auto;padding:6px 10px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:650}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formrow.three{grid-template-columns:1fr 1fr 1fr;gap:10px}
+.formrow.four{grid-template-columns:1.2fr 1fr .8fr auto;align-items:end}
+.progress{height:8px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:8px 0 6px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .25s}
+.list{display:grid;gap:10px}
+.item-box{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;background:var(--soft);color:var(--accent);padding:4px 9px;border-radius:20px;font-weight:650}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.neutral{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.day-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.day-tag{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600}
+.day-tag button{background:none;color:var(--red);padding:0;font-size:13px;line-height:1}
+.weekline{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.tiny{font-size:11px;color:var(--muted)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:13px}
+.notice{font-size:12px;color:var(--muted);margin:10px 0 0}
+.no-spin::-webkit-inner-spin-button,.no-spin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.no-spin{appearance:textfield;-moz-appearance:textfield}
+
+/* Checklist inside Subject */
+.syllabus{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.syl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px}
+.syl-row label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1}
+.syl-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent);margin:0;cursor:pointer}
+.syl-done{text-decoration:line-through;color:var(--muted)}
+
+/* Charts */
+.chart-row{display:grid;gap:10px;margin-top:10px}
+.bar-item{display:grid;gap:4px}
+.bar-track{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;min-width:4px;transition:width .3s}
+
+/* File Manager & Notes */
+.fm-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px;font-weight:600}
+.breadcrumb button{background:transparent;color:var(--accent);padding:4px 6px;border-radius:7px}
+.breadcrumb button:hover{background:var(--soft)}
+.fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fm-item{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--panel);cursor:pointer;transition:.15s}
+.fm-item:hover{border-color:var(--accent)}
+.fm-head{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px;word-break:break-word}
+.fm-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.note-editor{display:grid;gap:14px}
+.note-tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:4px;border-radius:11px;width:max-content}
+.note-tabs button{background:transparent;color:var(--muted);padding:7px 14px;font-size:13px}
+.note-tabs button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.sr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:12px}
+.canvas-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.color-btn{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid transparent}
+.color-btn.active{border-color:var(--ink);transform:scale(1.12)}
+.canvas-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#ffffff;background-image:radial-gradient(#dcdff0 1px, transparent 1px);background-size:20px 20px;touch-action:none}
+#drawCanvas{display:block;width:100%;height:420px;cursor:crosshair;touch-action:none}
+
+/* Flashcards */
+.fc-stage{border:1px solid var(--line);border-radius:18px;padding:34px 24px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;background:var(--panel2);transition:.15s;user-select:none}
+.fc-stage:hover{border-color:var(--accent)}
+.fc-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);font-weight:700;margin-bottom:10px}
+.fc-text{font-size:19px;font-weight:650;max-width:620px;white-space:pre-wrap}
+
+/* Nuove funzioni */
+.stat-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.stat-row{display:grid;gap:4px}
+.stat-row .weekline b{font-weight:700}
+.insight{font-size:13px;background:var(--soft);color:var(--ink);padding:10px 12px;border-radius:12px;margin:8px 0 0}
+.csv-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.csv-box select{width:auto;padding:9px 10px}
+
+.goal-chart{position:relative;height:150px;border-bottom:1px solid var(--line)}
+.goal-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:5px}
+.goal-bars .gb{flex:1;height:100%;display:flex;align-items:flex-end}
+.goal-bars .gb i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--accent);min-height:3px}
+.goal-bars .gb.ok i{background:var(--green)}
+.goal-bars .gb.rest i{background:var(--line)}
+.goal-line{position:absolute;left:0;right:0;border-top:2px dashed var(--amber);z-index:2;pointer-events:none}
+.goal-labels{display:flex;gap:5px;margin-top:6px}
+.goal-labels span{flex:1;text-align:center;font-size:10px;color:var(--muted);line-height:1.2}
+@media(max-width:460px){.goal-labels span{font-size:9px}}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,18,28,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:440px;display:grid;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202431;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px}
+[data-theme="dark"] .toast{background:#eef0f6;color:#11131a}
+
+@media(max-width:820px){
+  .shell{padding:16px 12px 54px}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .grid-3 .metric:first-child{grid-column:span 2}
+  .split,.formrow,.formrow.three,.formrow.four{grid-template-columns:1fr}
+  .tabs{width:100%}.tabs button{flex:1;padding:9px 10px;font-size:13px}
+  .item-box{grid-template-columns:1fr}
+  #drawCanvas{height:340px}
+}
+@media(max-width:460px){
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-3 .metric:first-child{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div>
+      <div class="brand">Studio<span>-X1</span></div>
+      <div class="sub">Tracker universitario, appunti, flashcard e libretto</div>
+    </div>
+    <div class="top-right">
+      <div class="pill" id="weekLabel">Settimana corrente</div>
+      <button class="secondary sm" id="themeToggleBtn" title="Cambia tema">🌙 Scuro</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sezioni">
+    <button class="active" data-tab="overview">Panoramica</button>
+    <button data-tab="goals">Obiettivi</button>
+    <button data-tab="subjects">Materie</button>
+    <button data-tab="notes">Appunti</button>
+    <button data-tab="flashcards">Flashcard</button>
+    <button data-tab="grades">Libretto</button>
+    <button data-tab="history">Storico</button>
+  </nav>
+
+  <!-- ==================== 1. PANORAMICA ==================== -->
+  <section class="view active" id="overview">
+    <div class="insight" id="backupBanner" style="display:none;margin:0 0 14px"></div>
+    <div class="grid-3">
+      <div class="card metric">
+        <div class="label">Ore studio di oggi</div>
+        <strong id="ovToday">00h00</strong>
+        <small id="ovTodaySub">Sessioni registrate oggi</small>
+      </div>
+      <div class="card metric">
+        <div class="label">Obiettivo giornaliero</div>
+        <strong id="ovDayPct">0%</strong>
+        <div class="progress"><i id="ovDayBar" style="width:0%"></i></div>
+        <small id="ovDayDetail">00h00 su 0h</small>
+      </div>
+      <div class="card metric">
+        <div class="label">Obiettivo settimanale</div>
+        <strong id="ovWeekPct">0%</strong>
+        <div class="progress"><i id="ovWeekBar" style="width:0%"></i></div>
+        <small id="ovWeekDetail">00h00 su 0h</small>
+      </div>
+    </div>
+
+    <div class="card timer">
+      <div class="mode-switch">
+        <button class="active" id="modeFreeBtn" onclick="setTimerMode('free')">Cronometro libero</button>
+        <button id="modePomoBtn" onclick="setTimerMode('pomodoro')">Pomodoro</button>
+      </div>
+      <div id="pomoControls" class="pomo-bar" style="display:none">
+        <span class="muted">Preset:</span>
+        <select id="pomoPreset">
+          <option value="25-5">25m studio / 5m pausa</option>
+          <option value="50-10">50m studio / 10m pausa</option>
+          <option value="45-15">45m studio / 15m pausa</option>
+        </select>
+        <span class="pill" id="pomoPhasePill">Fase: Studio</span>
+      </div>
+      <select id="timerSubject" aria-label="Seleziona materia"></select>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="actions">
+        <button id="startBtn">Avvia</button>
+        <button id="pauseBtn" class="secondary" disabled>Pausa</button>
+        <button id="resumeBtn" class="secondary" disabled>Riprendi</button>
+        <button id="saveBtn" class="secondary" disabled>Stop e salva</button>
+      </div>
+      <div class="notice" id="timerNote">Il timer continua a contare anche a schermo bloccato su iOS.</div>
+    </div>
+
+    <div class="section-head">
+      <h2>Avanzamento per materia (settimana)</h2>
+      <button class="secondary sm" onclick="showTab('subjects')">Gestisci materie</button>
+    </div>
+    <div class="card"><div id="ovSubjectWeek" class="list"></div></div>
+
+    <div class="section-head">
+      <h2>Ore studiate oggi per materia</h2>
+      <span class="muted" id="ovTodayDate"></span>
+    </div>
+    <div class="card"><div id="ovSubjectToday" class="list"></div></div>
+
+    <div class="split" style="margin-top:20px">
+      <div class="card">
+        <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">⏳ Prossimi appelli</h2><span class="tiny">Countdown esami</span></div>
+        <div id="ovExams" class="list"></div>
+      </div>
+      <div class="card">
+        <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">🧠 Da ripassare oggi</h2><span class="tiny">Spaced Repetition</span></div>
+        <div id="ovReviews" class="list"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">🎯 Obiettivo esami: ore mancanti</h2><span class="tiny">Stima fino all'appello</span></div>
+      <div id="ovExamGoal" class="list"></div>
+      <div class="actions" style="justify-content:flex-start;align-items:center;margin-top:12px">
+        <label class="tiny">Inizio <input type="time" id="planStart" value="15:00" style="width:auto"></label>
+        <label class="tiny">Ore max al giorno <input type="number" id="planMax" value="5" min="1" max="12" style="width:80px"></label>
+        <button class="sm" id="planBtn">Proponi quando studiare</button>
+      </div>
+      <div id="planOut" class="list" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ==================== OBIETTIVI ==================== -->
+  <section class="view" id="goals">
+    <div class="split" style="margin-bottom:16px">
+      <div class="card">
+        <h2>Imposta i tuoi obiettivi</h2>
+        <div class="formrow">
+          <div class="field">
+            <label for="genDailyGoal">Obiettivo giornaliero (ore)</label>
+            <input id="genDailyGoal" class="no-spin" inputmode="decimal" placeholder="es. 4 oppure 3,5">
+          </div>
+          <div class="field">
+            <label for="genWeeklyGoal">Obiettivo settimanale (ore)</label>
+            <input id="genWeeklyGoal" class="no-spin" inputmode="decimal" placeholder="es. 20">
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="field">
+          <label>Giorni di riposo (non interrompono la serie)</label>
+          <div id="restDays" class="day-tags" style="margin-top:0"></div>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:14px">
+          <button class="secondary sm" id="goalFromPlanBtn">⚙️ Calcola dal piano delle materie</button>
+        </div>
+        <p class="notice">Il giorno conta per la serie 🔥 quando raggiungi l'obiettivo giornaliero. La serie usa l'obiettivo attuale anche per i giorni passati.</p>
+      </div>
+
+      <div class="card">
+        <h2>Situazione attuale</h2>
+        <div class="weekline"><span class="muted">Oggi</span><b id="gTodayPct">0%</b></div>
+        <div class="progress"><i id="gTodayBar" style="width:0%"></i></div>
+        <div class="tiny" id="gTodayDetail"></div>
+        <div style="height:12px"></div>
+        <div class="weekline"><span class="muted">Questa settimana</span><b id="gWeekPct">0%</b></div>
+        <div class="progress"><i id="gWeekBar" style="width:0%"></i></div>
+        <div class="tiny" id="gWeekDetail"></div>
+        <div class="insight" id="gHint" style="margin-top:12px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="pill amber" id="gStreak">🔥 Serie: 0</span>
+          <span class="pill neutral" id="gBest">Record: 0</span>
+          <span class="pill green" id="gWeeksOk">Settimane centrate: 0/8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">Ultimi 14 giorni</h2><span class="tiny">linea tratteggiata = obiettivo giornaliero</span></div>
+      <div class="goal-chart"><div class="goal-line" id="goalLine" style="display:none"></div><div class="goal-bars" id="goalBars"></div></div>
+      <div class="goal-labels" id="goalLabels"></div>
+    </div>
+
+    <div class="card">
+      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">Ultime 8 settimane</h2><span class="tiny">ore studiate vs obiettivo settimanale</span></div>
+      <div id="goalWeeks" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MATERIE ==================== -->
+  <section class="view" id="subjects">
+    <div class="card" style="margin-bottom:16px">
+      <div class="weekline"><span class="muted">Gli obiettivi giornalieri e settimanali si impostano ora nella sezione <b>Obiettivi</b>.</span><button class="secondary sm" onclick="showTab('goals')">Vai a Obiettivi</button></div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <h2 id="subFormTitle">Aggiungi materia</h2>
+        <div class="formrow">
+          <div class="field">
+            <label for="subName">Nome materia</label>
+            <input id="subName" placeholder="es. Analisi 1">
+          </div>
+          <div class="field">
+            <label for="subColor">Colore</label>
+            <input id="subColor" type="color" value="#6657d9" style="height:42px;padding:4px">
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="formrow">
+          <div class="field">
+            <label for="subExamDate">Data appello / esame (opzionale)</label>
+            <input id="subExamDate" type="date">
+          </div>
+          <div class="field">
+            <label for="subCfu">CFU (opzionale)</label>
+            <input id="subCfu" class="no-spin" type="number" min="1" max="30" placeholder="es. 9">
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="field">
+          <label for="subTarget">Ore totali di studio per l'esame (opzionale)</label>
+          <input id="subTarget" class="no-spin" inputmode="decimal" placeholder="Se vuoto uso CFU × 25 ore">
+        </div>
+        <div style="height:12px"></div>
+        <label style="font-size:12px;color:var(--muted);font-weight:650;display:block;margin-bottom:6px">Distribuisci le ore sui giorni della settimana</label>
+        <div style="display:grid;grid-template-columns:1.2fr .8fr auto;gap:8px">
+          <select id="subDaySelect">
+            <option value="1">Lunedì</option>
+            <option value="2">Martedì</option>
+            <option value="3">Mercoledì</option>
+            <option value="4">Giovedì</option>
+            <option value="5">Venerdì</option>
+            <option value="6">Sabato</option>
+            <option value="0">Domenica</option>
+          </select>
+          <input id="subDayHours" class="no-spin" inputmode="decimal" placeholder="Ore (es. 1,5)">
+          <button type="button" class="secondary" id="addDaySlotBtn">+ Giorno</button>
+        </div>
+        <div class="day-tags" id="draftDays"></div>
+        <div class="notice" id="draftTotal">Totale settimanale materia: 00h00</div>
+        <div style="height:14px"></div>
+        <div class="actions" style="justify-content:flex-start">
+          <button id="saveSubBtn">Salva materia</button>
+          <button id="cancelSubBtn" class="secondary" style="display:none">Annulla</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="weekline" style="margin-bottom:12px">
+          <h2 style="margin:0">Le mie materie</h2>
+          <span class="muted" id="subTotalSum"></span>
+        </div>
+        <div id="subjectList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. APPUNTI (FILE MANAGER) ==================== -->
+  <section class="view" id="notes">
+    <div id="fmView" class="card">
+      <div class="fm-bar">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="actions">
+          <button class="secondary sm" id="importNotesBtn">⬆ Importa .txt / .md / immagini</button>
+          <input type="file" id="importNotesFile" accept=".txt,.md,.markdown,text/plain,text/markdown,image/*" multiple style="display:none">
+          <button class="secondary sm" id="newFolderBtn">📁 + Cartella</button>
+          <button class="sm" id="newNoteBtn">📝 + Appunto</button>
+        </div>
+      </div>
+      <input type="search" id="noteSearch" placeholder="Cerca in tutti gli appunti (titolo, testo, etichette)" aria-label="Cerca negli appunti" style="margin-bottom:8px">
+      <div id="tagFilter" class="actions" style="justify-content:flex-start;margin-bottom:10px"></div>
+      <div id="fmList" class="fm-grid"></div>
+    </div>
+
+    <div id="noteEditorView" class="card note-editor" style="display:none">
+      <div class="fm-bar" style="margin-bottom:0">
+        <button class="secondary sm" id="backToFmBtn">← Torna alle cartelle</button>
+        <div class="actions">
+          <button class="secondary sm" id="exportNoteTxtBtn">Esporta .txt</button>
+          <button class="secondary sm" id="exportNotePngBtn">Esporta disegno .png</button>
+          <button class="sm" id="saveNoteBtn">Salva</button>
+        </div>
+      </div>
+      <input id="noteTitleInput" placeholder="Titolo appunto..." style="font-weight:700;font-size:17px">
+      <input id="noteTagsInput" placeholder="Etichette separate da virgola" aria-label="Etichette">
+      <div class="actions" style="justify-content:flex-start">
+        <button class="secondary sm" onclick="addTag('formule')">+ formule</button>
+        <button class="secondary sm" onclick="addTag('da rivedere')">+ da rivedere</button>
+      </div>
+
+      <div class="sr-bar">
+        <span>🧠 <b>Ripasso:</b> <span id="noteReviewStatus">Nessun promemoria</span></span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-left:auto">
+          <button class="secondary sm" onclick="setNoteReview(1)">+1g</button>
+          <button class="secondary sm" onclick="setNoteReview(3)">+3g</button>
+          <button class="secondary sm" onclick="setNoteReview(7)">+7g</button>
+          <button class="secondary sm" onclick="setNoteReview(14)">+14g</button>
+          <button class="ghost sm" onclick="setNoteReview(0)">Rimuovi</button>
+        </div>
+      </div>
+
+      <div class="note-tabs">
+        <button class="active" data-nmode="text">Testo</button>
+        <button data-nmode="draw">Penna / Disegno</button>
+      </div>
+      <div id="noteTextPanel">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
+          <button class="ghost sm" id="importIntoNoteBtn">⬆ Aggiungi testo da file (.txt / .md)</button>
+          <input type="file" id="importIntoNoteFile" accept=".txt,.md,.markdown,text/plain,text/markdown" style="display:none">
+        </div>
+        <textarea id="noteBodyInput" rows="13" placeholder="Scrivi qui i tuoi appunti..."></textarea>
+      </div>
+      <div id="noteDrawPanel" style="display:none">
+        <div class="canvas-tools">
+          <button class="color-btn active" data-col="#202431" style="background:#202431" title="Nero"></button>
+          <button class="color-btn" data-col="#2563eb" style="background:#2563eb" title="Blu"></button>
+          <button class="color-btn" data-col="#dc2626" style="background:#dc2626" title="Rosso"></button>
+          <button class="color-btn" data-col="#16a34a" style="background:#16a34a" title="Verde"></button>
+          <button class="color-btn" data-col="#6657d9" style="background:#6657d9" title="Viola"></button>
+          <button class="color-btn" data-col="#eab308" style="background:#eab308" title="Giallo"></button>
+          <select id="penSize" style="width:auto;padding:5px 8px;font-size:12px">
+            <option value="2">Penna fine</option>
+            <option value="4" selected>Penna media</option>
+            <option value="8">Pennarello</option>
+            <option value="18">Evidenziatore</option>
+          </select>
+          <button class="secondary sm" id="addImgBtn">🖼 Immagine di sfondo</button>
+          <button class="ghost sm" id="rmImgBtn">Rimuovi immagine</button>
+          <input type="file" id="noteImgFile" accept="image/*" style="display:none">
+          <button class="secondary sm" id="undoStrokeBtn">↶ Annulla tratto</button>
+          <button class="danger sm" id="clearCanvasBtn">Pulisci</button>
+        </div>
+        <div style="height:8px"></div>
+        <div class="canvas-wrap"><canvas id="drawCanvas"></canvas></div>
+        <p class="notice">Funziona con mouse su Windows, dito e Apple Pencil su iPad/iPhone. Puoi caricare la foto di una lavagna o di una pagina e scriverci sopra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. FLASHCARD ==================== -->
+  <section class="view" id="flashcards">
+    <div class="split">
+      <div class="card">
+        <h2>Nuova flashcard</h2>
+        <div class="field"><label for="fcSub">Materia</label><select id="fcSub"></select></div>
+        <div style="height:10px"></div>
+        <div class="field"><label for="fcFront">Domanda / Concetto</label><textarea id="fcFront" rows="2" placeholder="es. Enunciato del teorema di Weierstrass"></textarea></div>
+        <div style="height:10px"></div>
+        <div class="field"><label for="fcBack">Risposta / Formula</label><textarea id="fcBack" rows="3" placeholder="Una funzione continua su un compatto [a,b] ammette massimo e minimo assoluti..."></textarea></div>
+        <div style="height:12px"></div>
+        <button id="addFcBtn">Aggiungi flashcard</button>
+      </div>
+
+      <div class="card">
+        <div class="weekline" style="margin-bottom:12px">
+          <h2 style="margin:0">Modalità ripasso</h2>
+          <select id="fcFilter" style="width:auto;padding:6px 10px;font-size:12px"></select>
+        </div>
+        <div id="fcStudyArea"></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Tutte le flashcard</h2><span style="display:flex;gap:8px;align-items:center"><span class="muted" id="fcCount">0 carte</span><button class="secondary sm" onclick="pickCsv('flashcards')">⬆ Importa CSV</button></span></div>
+    <div class="card"><div id="fcList" class="list"></div></div>
+  </section>
+
+  <!-- ==================== 5. LIBRETTO UNIVERSITARIO ==================== -->
+  <section class="view" id="grades">
+    <div class="grid-4" style="margin-bottom:14px">
+      <div class="card metric"><div class="label">Media ponderata</div><strong id="grWeighted">0,00</strong><small>su 30</small></div>
+      <div class="card metric"><div class="label">Media aritmetica</div><strong id="grArith">0,00</strong><small>su 30</small></div>
+      <div class="card metric"><div class="label">Base di laurea</div><strong id="grBase">0,0</strong><small>su 110</small></div>
+      <div class="card metric">
+        <div class="label">CFU completati</div>
+        <strong id="grCfu">0 / 180</strong>
+        <div class="progress"><i id="grCfuBar" style="width:0%"></i></div>
+        <small id="grCfuPct">0% del percorso</small>
+      </div>
+    </div>
+
+    <div class="split" style="margin-bottom:16px">
+      <div class="card">
+        <h2>Registra esame superato</h2>
+        <div class="formrow">
+          <div class="field"><label for="exName">Nome esame</label><input id="exName" placeholder="es. Fisica 1"></div>
+          <div class="field"><label for="exDate">Data</label><input id="exDate" type="date"></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="formrow">
+          <div class="field">
+            <label for="exVote">Voto</label>
+            <select id="exVote">
+              <option value="30L">30 e Lode</option><option value="30">30</option><option value="29">29</option><option value="28">28</option>
+              <option value="27">27</option><option value="26">26</option><option value="25">25</option><option value="24">24</option>
+              <option value="23">23</option><option value="22">22</option><option value="21">21</option><option value="20">20</option>
+              <option value="19">19</option><option value="18">18</option>
+            </select>
+          </div>
+          <div class="field"><label for="exCfu">CFU</label><input id="exCfu" class="no-spin" type="number" min="1" max="30" placeholder="es. 9"></div>
+        </div>
+        <div style="height:12px"></div>
+        <button id="addExamBtn">Aggiungi al libretto</button>
+      </div>
+
+      <div class="card">
+        <h2>Simulatore & Impostazioni corso</h2>
+        <div class="formrow" style="margin-bottom:12px">
+          <div class="field">
+            <label for="courseCfu">CFU totali corso</label>
+            <select id="courseCfu">
+              <option value="180">180 CFU (Triennale)</option>
+              <option value="120">120 CFU (Magistrale)</option>
+              <option value="300">300 CFU (Ciclo unico 5 anni)</option>
+              <option value="360">360 CFU (Medicina 6 anni)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lodeVal">Valore 30 e Lode</label>
+            <select id="lodeVal">
+              <option value="30">30</option>
+              <option value="31">31</option>
+            </select>
+          </div>
+        </div>
+        <div style="padding-top:10px;border-top:1px solid var(--line)">
+          <label style="font-size:12px;color:var(--muted);font-weight:650;display:block;margin-bottom:8px">🔮 Simula il prossimo esame</label>
+          <div class="formrow">
+            <div class="field"><label for="simVote">Voto ipotetico</label><input id="simVote" class="no-spin" type="number" min="18" max="31" value="28"></div>
+            <div class="field"><label for="simCfu">CFU esame</label><input id="simCfu" class="no-spin" type="number" min="1" max="30" value="9"></div>
+          </div>
+          <div id="simOutput" class="notice" style="font-size:13px;color:var(--ink);font-weight:600"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">Esami registrati</h2><span style="display:flex;gap:8px;align-items:center"><span class="muted" id="exCount">0 esami</span><button class="secondary sm" onclick="pickCsv('exams')">⬆ Importa CSV</button></span></div>
+      <div id="examList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. STORICO ==================== -->
+  <section class="view" id="history">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Aggiungi sessione manuale</h2>
+      <div class="formrow four">
+        <div class="field"><label for="manSub">Materia</label><select id="manSub"></select></div>
+        <div class="field"><label for="manDate">Data</label><input type="date" id="manDate"></div>
+        <div class="field"><label for="manDur">Durata (ore)</label><input id="manDur" class="no-spin" inputmode="decimal" placeholder="es. 1,25"></div>
+        <button id="manAddBtn">Aggiungi</button>
+      </div>
+      <div class="formrow" style="margin-top:10px">
+        <div class="field">
+          <label for="manFocus">Livello di concentrazione</label>
+          <select id="manFocus">
+            <option value="high">🔥 Molto concentrato</option>
+            <option value="med" selected>👍 Normale</option>
+            <option value="low">😵 Distratto</option>
+          </select>
+        </div>
+        <div class="field"><label for="manNote">Nota sessione (opzionale)</label><input id="manNote" placeholder="es. Fatto cap. 3 + esercizi"></div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-bottom:16px">
+      <div class="card">
+        <div class="weekline"><h2>Grafico settimanale per materia</h2><b id="chartWeekTot">00h00</b></div>
+        <div id="chartWeekSub" class="chart-row"></div>
+      </div>
+      <div class="card">
+        <div class="weekline"><h2>Grafico giornaliero per materia</h2><b id="chartDayTot">00h00</b></div>
+        <div id="chartDaySub" class="chart-row"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="weekline" style="margin-bottom:6px">
+        <h2 style="margin:0">📊 Rendimento: giorni e concentrazione</h2>
+        <select id="statsRange" style="width:auto;padding:6px 10px;font-size:12px">
+          <option value="30">Ultimi 30 giorni</option>
+          <option value="90">Ultimi 90 giorni</option>
+          <option value="all">Tutto lo storico</option>
+        </select>
+      </div>
+      <div id="statsInsight" class="insight" style="display:none"></div>
+      <div class="split" style="margin-top:14px">
+        <div><div class="stat-label">Per giorno della settimana</div><div id="statsDays" class="chart-row"></div></div>
+        <div><div class="stat-label">Per livello di concentrazione</div><div id="statsFocus" class="chart-row"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="weekline" style="margin-bottom:10px">
+        <h2 style="margin:0">Storico delle sessioni</h2>
+        <span class="muted" id="histSum"></span>
+      </div>
+      <div id="histList" class="list"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2>Backup ed esportazione (Windows ↔ iOS)</h2>
+      <p class="muted" style="margin-top:-6px">Esporta tutto (materie, programmi, sessioni, cartelle, appunti con disegni, flashcard e libretto) in un file <code>.json</code>. Lo <b>Smart Merge</b> unisce i dati senza perdere le sessioni o gli appunti più recenti.</p>
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button id="exportJsonBtn">⬇ Esporta Backup (.json)</button>
+        <button class="secondary" id="importMergeBtn">⬆ Importa e Unisci (.json)</button>
+        <button class="secondary" id="exportAllMdBtn">📄 Esporta appunti (.md)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+      <p class="notice">Le immagini inserite negli appunti vengono incluse nel backup e lo rendono più pesante.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2>Importa da CSV (Excel / Fogli Google)</h2>
+      <p class="muted" style="margin-top:-6px">Carica in blocco flashcard, esami del libretto, argomenti del programma o materie con data d'esame. Il separatore (<code>;</code> <code>,</code> o tab) viene riconosciuto da solo. La prima riga può essere l'intestazione.</p>
+      <div class="csv-box">
+        <select id="csvType">
+          <option value="flashcards">Flashcard (materia, domanda, risposta)</option>
+          <option value="exams">Esami libretto (esame, voto, cfu, data)</option>
+          <option value="syllabus">Argomenti programma (materia, argomento, fatto)</option>
+          <option value="subjects">Materie (materia, data esame, cfu, ore obiettivo)</option>
+        </select>
+        <button id="csvImportBtn">⬆ Importa CSV</button>
+        <button class="secondary" id="csvTemplateBtn">⬇ Scarica modello</button>
+        <input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv" style="display:none">
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2>📲 App offline (PWA)</h2>
+      <p class="notice" style="margin-top:0" id="pwaStatus">Controllo modalità offline…</p>
+      <div class="actions" style="justify-content:flex-start;margin-top:10px">
+        <button class="secondary sm" id="installBtn" style="display:none">⬇ Installa app</button>
+      </div>
+      <p class="notice">iPhone/iPad: Safari → Condividi → <b>Aggiungi a Home</b>. Windows (Edge/Chrome): icona di installazione nella barra degli indirizzi.</p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary style="cursor:pointer;font-weight:700;font-size:15px">☁️ Sincronizzazione 1-clic con GitHub Gist (Opzionale)</summary>
+        <p class="notice">Per sincronizzare Windows e iOS senza spostare file a mano: crea un Personal Access Token su GitHub (permesso <code>gist</code>) e incollalo qui. Il token resta salvato solo sul tuo dispositivo.</p>
+        <div class="formrow" style="margin-top:10px">
+          <div class="field"><label for="gistToken">GitHub Token (scope: gist)</label><input id="gistToken" type="password" placeholder="ghp_..."></div>
+          <div class="field"><label for="gistId">Gist ID (lascia vuoto al primo invio)</label><input id="gistId" placeholder="Verrà compilato in automatico"></div>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:12px">
+          <button class="sm" id="gistPushBtn">☁️ Carica su Cloud (Push)</button>
+          <button class="secondary sm" id="gistPullBtn">🔄 Scarica e Unisci (Pull)</button>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- Modal salvataggio sessione timer -->
+<div class="modal-bg" id="saveSessionModal">
+  <div class="modal">
+    <h2 style="margin:0">Salva sessione di studio</h2>
+    <div class="muted" id="modalSessionInfo"></div>
+    <div class="field">
+      <label for="modalFocus">Com'è andata la concentrazione?</label>
+      <select id="modalFocus">
+        <option value="high">🔥 Molto concentrato</option>
+        <option value="med" selected>👍 Normale</option>
+        <option value="low">😵 Distratto</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="modalNote">Nota rapida (opzionale)</label>
+      <input id="modalNote" placeholder="es. Capitolo 4, da rivedere dimostrazione">
+    </div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="secondary" onclick="closeSessionModal()">Annulla</button>
+      <button id="confirmSaveSessionBtn">Salva sessione</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'studio-tracker-pro-v2';
+const TIMER_KEY = 'studio-tracker-timer-v2';
+const GIST_KEY = 'studio-tracker-gist-v1';
+const THEME_KEY = 'studio-tracker-theme';
+const BACKUP_KEY = 'studio-x1-lastbackup';
+const DAY_SHORT = {1:'Lun',2:'Mar',3:'Mer',4:'Gio',5:'Ven',6:'Sab',0:'Dom'};
+const PALETTE = ['#6657d9','#218765','#e06d53','#2563eb','#d97706','#db2777','#0891b2'];
+const FOCUS_MAP = { high:'🔥 Concentrato', med:'👍 Normale', low:'😵 Distratto' };
+
+let data = loadData();
+let timer = loadTimer();
+let ticker = null;
+let editSubId = null;
+let draftSchedule = {};
+let currentFolderId = 'root';
+let tagSel = '';
+let openNoteId = null;
+let fcIndex = 0, fcFlipped = false;
+let pendingTimerSaveMins = 0;
+
+// Canvas state
+let noteImgData = '', noteImgEl = null;
+let drawing = false, penColor = '#202431', currentStroke = null, strokes = [];
+
+function defaultData(){
+  return {
+    settings: { dailyGoal: 0, weeklyGoal: 0, courseCfu: 180, lodeVal: 30, restDays: [] },
+    subjects: [], // {id, name, color, examDate, cfu, schedule:{'1':mins}, syllabus:[{id,text,done}]}
+    sessions: [], // {id, subjectId, date, minutes, source, focus, note, updatedAt}
+    folders: [{id:'root', name:'Appunti', parentId:null}],
+    notes: [], // {id, folderId, title, body, strokes:[], reviewDate:'', updatedAt}
+    flashcards: [], // {id, subjectId, front, back, mastered:false, updatedAt}
+    exams: [] // {id, name, vote, cfu, date, updatedAt}
+  };
+}
+function loadData(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if(!raw) return defaultData();
+    return {
+      ...defaultData(), ...raw,
+      settings: { ...defaultData().settings, ...(raw.settings||{}) },
+      subjects: (raw.subjects||[]).map(s=>({ syllabus:[], ...s })),
+      flashcards: raw.flashcards || [],
+      exams: raw.exams || []
+    };
+  }catch(e){ return defaultData(); }
+}
+function persist(){
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); }
+  catch(e){ toast('⚠️ Memoria del browser piena: esporta un backup e usa immagini più piccole.'); }
+  render();
+}
+function loadTimer(){
+  try{
+    return { mode:'free', pomoStudy:25, pomoBreak:5, pomoPhase:'study', running:false, startedAt:0, elapsed:0, subjectId:'', ...(JSON.parse(localStorage.getItem(TIMER_KEY))||{}) };
+  }catch(e){ return { mode:'free', pomoStudy:25, pomoBreak:5, pomoPhase:'study', running:false, startedAt:0, elapsed:0, subjectId:'' }; }
+}
+function saveTimer(){ localStorage.setItem(TIMER_KEY, JSON.stringify(timer)); }
+
+// Theme
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeToggleBtn').textContent = t==='dark' ? '☀️ Chiaro' : '🌙 Scuro';
+  document.getElementById('metaTheme').setAttribute('content', t==='dark' ? '#11131a' : '#f5f6f8');
+  localStorage.setItem(THEME_KEY, t);
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+document.getElementById('themeToggleBtn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+
+// Helpers
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const toMins = v => { const n = Number(String(v??'').trim().replace(',','.')); return Number.isFinite(n)&&n>0 ? Math.round(n*60) : 0; };
+const fmtHM = m => { m=Math.max(0,Math.round(m)); return `${String(Math.floor(m/60)).padStart(2,'0')}h${String(m%60).padStart(2,'0')}`; };
+const fmtShortH = m => { const h=m/60; return Number.isInteger(h) ? `${h}h` : `${h.toFixed(1).replace('.',',')}h`; };
+const clockFmt = ms => { const s=Math.max(0,Math.floor(ms/1000)); return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'); };
+const dateKey = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const daysBetween = (d1, d2) => Math.ceil((parseDate(d2) - parseDate(d1)) / 86400000);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function weekDates(){
+  const now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  d.setDate(d.getDate()+(d.getDay()===0?-6:1-d.getDay()));
+  return Array.from({length:7},(_,i)=>{ const x=new Date(d); x.setDate(d.getDate()+i); return dateKey(x); });
+}
+function subGoalWeek(s){ return Object.values(s.schedule||{}).reduce((a,b)=>a+b,0); }
+function subGoalToday(s){ return (s.schedule||{})[String(new Date().getDay())] || 0; }
+function sumMins(list){ return list.reduce((a,s)=>a+s.minutes,0); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',2500); }
+function beep(){
+  try{
+    const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), g=a.createGain();
+    o.type='sine'; o.frequency.value=880; g.gain.value=0.12; o.connect(g); g.connect(a.destination);
+    o.start(); setTimeout(()=>{o.stop();a.close();}, 380);
+  }catch(e){}
+}
+
+// Navigation
+function showTab(name){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+  if(name==='notes' && openNoteId) setTimeout(resizeCanvas, 20);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+// ==================== RENDER ALL ====================
+function render(){
+  const todayStr = dateKey(), wd = weekDates();
+  const todaySessions = data.sessions.filter(s=>s.date===todayStr);
+  const weekSessions = data.sessions.filter(s=>wd.includes(s.date));
+  const todayTot = sumMins(todaySessions);
+  const weekTot = sumMins(weekSessions);
+
+  // Header
+  const mStart = parseDate(wd[0]), mEnd = parseDate(wd[6]);
+  document.getElementById('weekLabel').textContent = `${mStart.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} – ${mEnd.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}`;
+  document.getElementById('ovTodayDate').textContent = new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+
+  // Subject selects
+  const opts = data.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('') || '<option value="">Aggiungi prima una materia</option>';
+  ['timerSubject','manSub','fcSub'].forEach(id=>{
+    const el=document.getElementById(id), prev=id==='timerSubject'?(timer.subjectId||el.value):el.value;
+    el.innerHTML = opts;
+    if(data.subjects.some(s=>s.id===prev)) el.value = prev;
+  });
+  const fcFilter = document.getElementById('fcFilter'), prevF = fcFilter.value;
+  fcFilter.innerHTML = '<option value="all">Tutte le materie</option>' + data.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  if(prevF) fcFilter.value = prevF;
+
+  // 1. PANORAMICA
+  document.getElementById('ovToday').textContent = fmtHM(todayTot);
+  const dGoal = data.settings.dailyGoal || 0;
+  const dPct = dGoal ? Math.round(todayTot / dGoal * 100) : 0;
+  document.getElementById('ovDayPct').textContent = dPct + '%';
+  document.getElementById('ovDayBar').style.width = Math.min(100, dPct) + '%';
+  document.getElementById('ovDayDetail').textContent = `${fmtHM(todayTot)} su ${fmtShortH(dGoal)}`;
+
+  const wGoal = data.settings.weeklyGoal || 0;
+  const wPct = wGoal ? Math.round(weekTot / wGoal * 100) : 0;
+  document.getElementById('ovWeekPct').textContent = wPct + '%';
+  document.getElementById('ovWeekBar').style.width = Math.min(100, wPct) + '%';
+  document.getElementById('ovWeekDetail').textContent = `${fmtHM(weekTot)} su ${fmtShortH(wGoal)}`;
+
+  document.getElementById('ovSubjectWeek').innerHTML = data.subjects.length ? data.subjects.map(s=>{
+    const done = sumMins(weekSessions.filter(x=>x.subjectId===s.id));
+    const goal = subGoalWeek(s);
+    const pct = goal ? Math.round(done/goal*100) : 0;
+    return `<div>
+      <div class="weekline">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:650"><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>
+        <span><b>${fmtHM(done)}</b> su ${fmtShortH(goal)} · <b>${pct}%</b></span>
+      </div>
+      <div class="progress"><i style="width:${Math.min(100,pct)}%;background:${s.color}"></i></div>
+    </div>`;
+  }).join('') : '<div class="empty">Aggiungi le tue materie nella sezione Materie.</div>';
+
+  document.getElementById('ovSubjectToday').innerHTML = data.subjects.length ? data.subjects.map(s=>{
+    const done = sumMins(todaySessions.filter(x=>x.subjectId===s.id));
+    const goalToday = subGoalToday(s);
+    const pct = goalToday ? Math.round(done/goalToday*100) : (todayTot ? Math.round(done/todayTot*100) : 0);
+    const label = goalToday ? `${fmtHM(done)} su ${fmtShortH(goalToday)} (${pct}%)` : `${fmtHM(done)} (${pct}% di oggi)`;
+    return `<div>
+      <div class="weekline">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:650"><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>
+        <span>${label}</span>
+      </div>
+      <div class="progress"><i style="width:${Math.min(100,pct)}%;background:${s.color}"></i></div>
+    </div>`;
+  }).join('') : '<div class="empty">Nessuna materia configurata.</div>';
+
+  // Countdown Esami
+  const upcoming = data.subjects.filter(s=>s.examDate).map(s=>({ ...s, diff: daysBetween(todayStr, s.examDate) })).filter(s=>s.diff >= 0).sort((a,b)=>a.diff-b.diff);
+  document.getElementById('ovExams').innerHTML = upcoming.length ? upcoming.map(s=>{
+    const badgeCls = s.diff <= 7 ? 'red' : (s.diff <= 21 ? 'amber' : 'green');
+    const syl = s.syllabus || [];
+    const sylPct = syl.length ? Math.round(syl.filter(x=>x.done).length / syl.length * 100) : null;
+    return `<div class="item-box" style="padding:10px 12px">
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;font-weight:650"><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</div>
+        <div class="tiny">${parseDate(s.examDate).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'})}${sylPct!==null ? ` · Programma: ${sylPct}%` : ''}</div>
+      </div>
+      <span class="pill ${badgeCls}">${s.diff===0 ? 'OGGI!' : `tra ${s.diff}g`}</span>
+    </div>`;
+  }).join('') : '<div class="empty">Imposta la data d\'esame nelle tue Materie per vedere il countdown.</div>';
+
+  // Spaced Repetition Reviews
+  const dueNotes = data.notes.filter(n=>n.reviewDate && n.reviewDate <= todayStr).sort((a,b)=>a.reviewDate.localeCompare(b.reviewDate));
+  document.getElementById('ovReviews').innerHTML = dueNotes.length ? dueNotes.map(n=>`<div class="item-box" style="padding:10px 12px">
+    <div>
+      <div style="font-weight:650">📝 ${esc(n.title)}</div>
+      <div class="tiny">Previsto: ${parseDate(n.reviewDate).toLocaleDateString('it-IT')}</div>
+    </div>
+    <button class="sm" onclick="jumpToNote('${n.id}')">Ripassa</button>
+  </div>`).join('') : '<div class="empty">Nessun appunto in scadenza oggi. Ottimo lavoro!</div>';
+
+  // 2. MATERIE
+  document.getElementById('genDailyGoal').value = dGoal ? (dGoal/60).toString().replace('.',',') : '';
+  document.getElementById('genWeeklyGoal').value = wGoal ? (wGoal/60).toString().replace('.',',') : '';
+  const totSubsGoal = data.subjects.reduce((a,s)=>a+subGoalWeek(s),0);
+  document.getElementById('subTotalSum').textContent = `Somma materie: ${fmtHM(totSubsGoal)}/sett`;
+  document.getElementById('subjectList').innerHTML = data.subjects.length ? data.subjects.map(s=>{
+    const daysHtml = [1,2,3,4,5,6,0].filter(d=>s.schedule&&s.schedule[d]).map(d=>`<span class="pill neutral">${DAY_SHORT[d]}: ${fmtShortH(s.schedule[d])}</span>`).join(' ');
+    const syl = s.syllabus || [];
+    const sylDone = syl.filter(x=>x.done).length;
+    const sylPct = syl.length ? Math.round(sylDone/syl.length*100) : 0;
+    const sylHtml = syl.map(item=>`<div class="syl-row">
+      <label class="${item.done?'syl-done':''}"><input type="checkbox" ${item.done?'checked':''} onchange="toggleSyllabus('${s.id}','${item.id}')">${esc(item.text)}</label>
+      <button class="ghost sm" style="color:var(--red)" onclick="delSyllabus('${s.id}','${item.id}')">✕</button>
+    </div>`).join('');
+    return `<div class="card" style="padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${s.color}"></i><h3>${esc(s.name)}</h3>${s.cfu?`<span class="pill neutral">${s.cfu} CFU</span>`:''}</div>
+          <div class="meta">
+            <span>Piano: <b>${fmtHM(subGoalWeek(s))}</b>/sett</span>
+            ${s.examDate ? `<span>📅 Appello: <b>${parseDate(s.examDate).toLocaleDateString('it-IT')}</b></span>` : ''}
+          </div>
+          <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px">${daysHtml || '<span class="tiny">Nessun giorno assegnato</span>'}</div>
+        </div>
+        <div class="actions">
+          <button class="secondary sm" onclick="editSubject('${s.id}')">Modifica</button>
+          <button class="danger sm" onclick="deleteSubject('${s.id}')">Elimina</button>
+        </div>
+      </div>
+      <div class="syllabus">
+        <div class="weekline" style="margin-bottom:4px">
+          <span class="tiny" style="font-weight:700">PROGRAMMA D'ESAME (${sylDone}/${syl.length} · ${sylPct}%)</span>
+          <button class="ghost sm" style="color:var(--accent)" onclick="addSyllabus('${s.id}')">+ Argomento</button>
+        </div>
+        ${syl.length ? `<div class="progress" style="height:6px"><i style="width:${sylPct}%;background:${s.color}"></i></div>${sylHtml}` : '<div class="tiny">Aggiungi capitoli o pacchi di slide per tracciare il programma.</div>'}
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Nessuna materia aggiunta.</div>';
+
+  renderExamGoals();
+  renderStats();
+  renderGoals();
+  renderBackupBanner();
+
+  // 3. APPUNTI
+  renderFileManager();
+
+  // 4. FLASHCARD
+  renderFlashcards();
+
+  // 5. LIBRETTO
+  renderGrades();
+
+  // 6. STORICO & GRAFICI
+  renderCharts(weekSessions, todaySessions, weekTot, todayTot);
+  const sorted = [...data.sessions].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  document.getElementById('histSum').textContent = `${data.sessions.length} sessioni · ${fmtHM(sumMins(data.sessions))}`;
+  document.getElementById('histList').innerHTML = sorted.length ? sorted.map(s=>{
+    const sub = data.subjects.find(x=>x.id===s.subjectId);
+    return `<div class="item-box" style="padding:11px 14px">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:650">
+          <i class="dot" style="background:${sub?sub.color:'#999'}"></i>${esc(sub?sub.name:'Materia eliminata')}
+          ${s.focus ? `<span class="pill neutral">${FOCUS_MAP[s.focus]||''}</span>` : ''}
+        </div>
+        <div class="tiny">${parseDate(s.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} · ${s.source==='manual'?'Manuale':'Timer'}${s.note ? ` · "${esc(s.note)}"` : ''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <b>${fmtHM(s.minutes)}</b>
+        <button class="ghost sm" onclick="editSession('${s.id}')" title="Modifica durata">✏️</button>
+        <button class="ghost sm" style="color:var(--red)" onclick="deleteSession('${s.id}')" title="Elimina">✕</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Ancora nessuna sessione registrata.</div>';
+}
+
+function renderCharts(weekSessions, todaySessions, weekTot, todayTot){
+  document.getElementById('chartWeekTot').textContent = fmtHM(weekTot);
+  document.getElementById('chartDayTot').textContent = fmtHM(todayTot);
+  const build = (list, tot) => {
+    if(!data.subjects.length || !tot) return '<div class="empty">Nessun dato nel periodo.</div>';
+    const items = data.subjects.map(s=>({ ...s, m: sumMins(list.filter(x=>x.subjectId===s.id)) })).filter(x=>x.m>0).sort((a,b)=>b.m-a.m);
+    if(!items.length) return '<div class="empty">Nessun dato nel periodo.</div>';
+    const max = Math.max(...items.map(x=>x.m), 1);
+    return items.map(x=>`<div class="bar-item">
+      <div class="weekline"><span>${esc(x.name)}</span><b>${fmtHM(x.m)} (${Math.round(x.m/tot*100)}%)</b></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${x.m/max*100}%;background:${x.color}"></div></div>
+    </div>`).join('');
+  };
+  document.getElementById('chartWeekSub').innerHTML = build(weekSessions, weekTot);
+  document.getElementById('chartDaySub').innerHTML = build(todaySessions, todayTot);
+}
+
+// ==================== SETTINGS & SUBJECTS ====================
+document.getElementById('genDailyGoal').onchange = e => { data.settings.dailyGoal = toMins(e.target.value); persist(); toast('Obiettivo giornaliero salvato'); };
+document.getElementById('genWeeklyGoal').onchange = e => { data.settings.weeklyGoal = toMins(e.target.value); persist(); toast('Obiettivo settimanale salvato'); };
+
+function renderDraftDays(){
+  const keys = [1,2,3,4,5,6,0].filter(d=>draftSchedule[d]);
+  document.getElementById('draftDays').innerHTML = keys.map(d=>`<span class="day-tag">${DAY_SHORT[d]}: ${fmtShortH(draftSchedule[d])} <button type="button" onclick="removeDraftDay(${d})">✕</button></span>`).join('');
+  document.getElementById('draftTotal').textContent = `Totale settimanale materia: ${fmtHM(Object.values(draftSchedule).reduce((a,b)=>a+b,0))}`;
+}
+window.removeDraftDay = d => { delete draftSchedule[d]; renderDraftDays(); };
+document.getElementById('addDaySlotBtn').onclick = () => {
+  const d = document.getElementById('subDaySelect').value, m = toMins(document.getElementById('subDayHours').value);
+  if(!m){ toast('Inserisci le ore per questo giorno.'); return; }
+  draftSchedule[d] = m; document.getElementById('subDayHours').value = ''; renderDraftDays();
+};
+document.getElementById('saveSubBtn').onclick = () => {
+  const name = document.getElementById('subName').value.trim();
+  const color = document.getElementById('subColor').value;
+  const examDate = document.getElementById('subExamDate').value;
+  const cfu = Number(document.getElementById('subCfu').value) || 0;
+  if(!name){ toast('Inserisci il nome della materia.'); return; }
+  if(editSubId){
+    const s = data.subjects.find(x=>x.id===editSubId);
+    s.name = name; s.color = color; s.examDate = examDate; s.cfu = cfu; s.schedule = {...draftSchedule}; s.targetMin = toMins(document.getElementById('subTarget').value); s.updatedAt = Date.now();
+    editSubId = null;
+    document.getElementById('subFormTitle').textContent = 'Aggiungi materia';
+    document.getElementById('cancelSubBtn').style.display = 'none';
+  } else {
+    data.subjects.push({ id:uid(), name, color, examDate, cfu, targetMin: toMins(document.getElementById('subTarget').value), schedule:{...draftSchedule}, syllabus:[], updatedAt:Date.now() });
+  }
+  document.getElementById('subName').value = '';
+  document.getElementById('subExamDate').value = '';
+  document.getElementById('subCfu').value = ''; document.getElementById('subTarget').value = '';
+  document.getElementById('subColor').value = PALETTE[data.subjects.length % PALETTE.length];
+  draftSchedule = {}; renderDraftDays(); persist(); toast('Materia salvata.');
+};
+document.getElementById('cancelSubBtn').onclick = () => {
+  editSubId = null; draftSchedule = {}; renderDraftDays();
+  document.getElementById('subName').value = ''; document.getElementById('subExamDate').value = ''; document.getElementById('subCfu').value = ''; document.getElementById('subTarget').value = '';
+  document.getElementById('subFormTitle').textContent = 'Aggiungi materia';
+  document.getElementById('cancelSubBtn').style.display = 'none';
+};
+window.editSubject = id => {
+  const s = data.subjects.find(x=>x.id===id); if(!s) return;
+  editSubId = id;
+  document.getElementById('subName').value = s.name;
+  document.getElementById('subColor').value = s.color;
+  document.getElementById('subExamDate').value = s.examDate || '';
+  document.getElementById('subCfu').value = s.cfu || '';
+  document.getElementById('subTarget').value = s.targetMin ? (s.targetMin/60).toString().replace('.',',') : '';
+  draftSchedule = {...(s.schedule||{})};
+  renderDraftDays();
+  document.getElementById('subFormTitle').textContent = 'Modifica materia';
+  document.getElementById('cancelSubBtn').style.display = 'inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+window.deleteSubject = id => {
+  if(!confirm('Eliminare questa materia? Le sessioni nello storico resteranno.')) return;
+  data.subjects = data.subjects.filter(x=>x.id!==id); persist();
+};
+window.addSyllabus = sid => {
+  const s = data.subjects.find(x=>x.id===sid); if(!s) return;
+  const text = prompt('Nome capitolo / argomento del programma:'); if(!text || !text.trim()) return;
+  s.syllabus = s.syllabus || []; s.syllabus.push({ id:uid(), text:text.trim(), done:false }); persist();
+};
+window.toggleSyllabus = (sid, itemId) => {
+  const s = data.subjects.find(x=>x.id===sid); const it = s?.syllabus?.find(x=>x.id===itemId);
+  if(it){ it.done = !it.done; persist(); }
+};
+window.delSyllabus = (sid, itemId) => {
+  const s = data.subjects.find(x=>x.id===sid);
+  if(s){ s.syllabus = (s.syllabus||[]).filter(x=>x.id!==itemId); persist(); }
+};
+
+// ==================== TIMER & POMODORO ====================
+window.setTimerMode = mode => {
+  if(timer.running || timer.elapsed > 0){ toast('Salva o ferma la sessione prima di cambiare modalità.'); return; }
+  timer.mode = mode; timer.pomoPhase = 'study'; saveTimer();
+  syncTimerUI();
+};
+document.getElementById('pomoPreset').onchange = e => {
+  const [st, br] = e.target.value.split('-').map(Number);
+  timer.pomoStudy = st; timer.pomoBreak = br; saveTimer(); updateClock();
+};
+function syncTimerUI(){
+  document.getElementById('modeFreeBtn').classList.toggle('active', timer.mode==='free');
+  document.getElementById('modePomoBtn').classList.toggle('active', timer.mode==='pomodoro');
+  document.getElementById('pomoControls').style.display = timer.mode==='pomodoro' ? 'flex' : 'none';
+  document.getElementById('pomoPreset').value = `${timer.pomoStudy}-${timer.pomoBreak}`;
+  document.getElementById('pomoPhasePill').textContent = timer.pomoPhase==='study' ? 'Fase: Studio' : 'Fase: Pausa';
+  document.getElementById('startBtn').disabled = timer.running || timer.elapsed > 0;
+  document.getElementById('pauseBtn').disabled = !timer.running;
+  document.getElementById('resumeBtn').disabled = timer.running || timer.elapsed === 0;
+  document.getElementById('saveBtn').disabled = !timer.running && timer.elapsed === 0;
+  updateClock();
+}
+function updateClock(){
+  const elapsedMs = timer.elapsed + (timer.running ? Date.now() - timer.startedAt : 0);
+  if(timer.mode === 'pomodoro'){
+    const targetMs = (timer.pomoPhase==='study' ? timer.pomoStudy : timer.pomoBreak) * 60000;
+    const rem = targetMs - elapsedMs;
+    if(rem <= 0 && timer.running){
+      beep();
+      if(timer.pomoPhase === 'study'){
+        // Auto-save study block & switch to break
+        timer.running = false; clearInterval(ticker);
+        data.sessions.push({ id:uid(), subjectId:timer.subjectId||document.getElementById('timerSubject').value, date:dateKey(), minutes:timer.pomoStudy, source:'timer', focus:'high', note:`Pomodoro ${timer.pomoStudy}m`, updatedAt:Date.now() });
+        timer.pomoPhase = 'break'; timer.elapsed = 0; saveTimer(); persist();
+        toast(`Pomodoro completato (${timer.pomoStudy}m salvati)! Ora pausa di ${timer.pomoBreak}m.`);
+      } else {
+        timer.running = false; clearInterval(ticker);
+        timer.pomoPhase = 'study'; timer.elapsed = 0; saveTimer();
+        toast('Pausa terminata! Pronto per il prossimo Pomodoro.');
+      }
+      syncTimerUI();
+      return;
+    }
+    document.getElementById('clock').textContent = clockFmt(Math.max(0, rem));
+  } else {
+    document.getElementById('clock').textContent = clockFmt(elapsedMs);
+  }
+}
+document.getElementById('startBtn').onclick = () => {
+  const sid = document.getElementById('timerSubject').value;
+  if(!sid){ toast('Aggiungi e seleziona una materia.'); return; }
+  timer.running = true; timer.startedAt = Date.now(); timer.elapsed = 0; timer.subjectId = sid;
+  saveTimer(); startTicker(); syncTimerUI();
+  document.getElementById('timerNote').textContent = timer.mode==='pomodoro' ? 'Pomodoro in corso…' : 'Cronometro in corso…';
+};
+document.getElementById('pauseBtn').onclick = () => {
+  if(!timer.running) return;
+  timer.elapsed += Date.now() - timer.startedAt; timer.running = false;
+  saveTimer(); clearInterval(ticker); syncTimerUI();
+  document.getElementById('timerNote').textContent = 'In pausa.';
+};
+document.getElementById('resumeBtn').onclick = () => {
+  if(timer.running || !timer.elapsed) return;
+  timer.startedAt = Date.now(); timer.running = true;
+  saveTimer(); startTicker(); syncTimerUI();
+  document.getElementById('timerNote').textContent = 'Ripreso.';
+};
+document.getElementById('saveBtn').onclick = () => {
+  if(timer.running){ timer.elapsed += Date.now() - timer.startedAt; timer.running = false; clearInterval(ticker); }
+  const minsDone = Math.floor(timer.elapsed / 60000);
+  if(minsDone < 1){
+    if(confirm('Sessione inferiore a 1 minuto. Vuoi azzerare il timer?')){
+      timer.elapsed = 0; timer.running = false; saveTimer(); syncTimerUI();
+    } else { saveTimer(); syncTimerUI(); }
+    return;
+  }
+  pendingTimerSaveMins = minsDone;
+  const sub = data.subjects.find(s=>s.id===(timer.subjectId||document.getElementById('timerSubject').value));
+  document.getElementById('modalSessionInfo').textContent = `${sub?sub.name:'Materia'} · Durata: ${fmtHM(minsDone)}`;
+  document.getElementById('modalNote').value = '';
+  document.getElementById('modalFocus').value = 'med';
+  document.getElementById('saveSessionModal').classList.add('open');
+};
+window.closeSessionModal = () => { document.getElementById('saveSessionModal').classList.remove('open'); syncTimerUI(); };
+document.getElementById('confirmSaveSessionBtn').onclick = () => {
+  data.sessions.push({
+    id:uid(), subjectId:timer.subjectId || document.getElementById('timerSubject').value,
+    date:dateKey(), minutes:pendingTimerSaveMins, source:'timer',
+    focus:document.getElementById('modalFocus').value,
+    note:document.getElementById('modalNote').value.trim(), updatedAt:Date.now()
+  });
+  timer.running = false; timer.startedAt = 0; timer.elapsed = 0; timer.pomoPhase = 'study';
+  saveTimer(); closeSessionModal(); persist();
+  document.getElementById('timerNote').textContent = 'Sessione salvata nello storico.';
+  toast('Sessione salvata!');
+};
+function startTicker(){ clearInterval(ticker); ticker = setInterval(updateClock, 250); updateClock(); }
+if(timer.running) startTicker();
+syncTimerUI();
+
+// ==================== MANUAL HISTORY & EDIT ====================
+document.getElementById('manDate').value = dateKey();
+document.getElementById('manAddBtn').onclick = () => {
+  const subjectId = document.getElementById('manSub').value, date = document.getElementById('manDate').value;
+  const minutes = toMins(document.getElementById('manDur').value);
+  if(!subjectId || !date || !minutes){ toast('Compila materia, data e durata.'); return; }
+  data.sessions.push({
+    id:uid(), subjectId, date, minutes, source:'manual',
+    focus:document.getElementById('manFocus').value,
+    note:document.getElementById('manNote').value.trim(), updatedAt:Date.now()
+  });
+  document.getElementById('manDur').value = ''; document.getElementById('manNote').value = '';
+  persist(); toast('Sessione aggiunta.');
+};
+window.editSession = id => {
+  const s = data.sessions.find(x=>x.id===id); if(!s) return;
+  const h = prompt('Nuova durata in ore (es. 1,5):', (s.minutes/60).toString().replace('.',','));
+  if(h === null) return;
+  const m = toMins(h); if(!m){ toast('Valore non valido.'); return; }
+  s.minutes = m; s.updatedAt = Date.now(); persist(); toast('Sessione aggiornata.');
+};
+window.deleteSession = id => {
+  if(!confirm('Eliminare questa sessione?')) return;
+  data.sessions = data.sessions.filter(x=>x.id!==id); persist();
+};
+
+// ==================== FILE MANAGER, NOTES & SPACED REPETITION ====================
+function getFolderPath(fid){
+  const path = []; let cur = data.folders.find(f=>f.id===fid);
+  while(cur){ path.unshift(cur); cur = data.folders.find(f=>f.id===cur.parentId); }
+  return path;
+}
+const noteNorm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function parseTags(v){ return [...new Set(v.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean))]; }
+window.addTag = t => { const i=document.getElementById('noteTagsInput'); i.value = parseTags(i.value+','+t).join(', '); saveCurrentNote(true); };
+window.pickTag = i => { const t = allTags()[i]; tagSel = tagSel===t ? '' : (t||''); renderFileManager(); };
+function allTags(){ return [...new Set(data.notes.flatMap(n=>n.tags||[]))].sort(); }
+function renderFileManager(){
+  const path = getFolderPath(currentFolderId);
+  document.getElementById('breadcrumb').innerHTML = path.map((f,i)=>
+    `${i>0?'<span class="muted">/</span>':''}<button onclick="openFolder('${f.id}')">${i===0?'📁 ':''}${esc(f.name)}</button>`
+  ).join('');
+  const tags = allTags();
+  if(!tags.includes(tagSel)) tagSel = '';
+  document.getElementById('tagFilter').innerHTML = tags.map((t,i)=>`<button class="${t===tagSel?'':'secondary'} sm" aria-pressed="${t===tagSel}" onclick="pickTag(${i})"># ${esc(t)}</button>`).join('');
+  const words = noteNorm(document.getElementById('noteSearch').value).split(/\s+/).filter(Boolean);
+  const searching = words.length>0 || !!tagSel;
+  const matches = n => { const hay = noteNorm([n.title,n.body,...(n.tags||[])].join(' ')); return words.every(w=>hay.includes(w)) && (!tagSel || (n.tags||[]).includes(tagSel)); };
+  const subFolders = searching ? [] : data.folders.filter(f=>f.parentId===currentFolderId);
+  const subNotes = data.notes.filter(n=>searching ? matches(n) : n.folderId===currentFolderId).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const todayStr = dateKey();
+  let html = '';
+  if(!searching && currentFolderId !== 'root'){
+    const parent = data.folders.find(f=>f.id===currentFolderId)?.parentId || 'root';
+    html += `<div class="fm-item" onclick="openFolder('${parent}')" style="background:var(--panel2)"><div class="fm-head">⬆ Cartella superiore</div><div class="tiny">Torna indietro</div></div>`;
+  }
+  html += subFolders.map(f=>`<div class="fm-item" onclick="openFolder('${f.id}')">
+    <div class="fm-head">📁 ${esc(f.name)}</div>
+    <div class="fm-foot">
+      <span class="tiny">Cartella</span>
+      <div onclick="event.stopPropagation()">
+        <button class="ghost sm" onclick="renameFolder('${f.id}')">✏️</button>
+        <button class="ghost sm" style="color:var(--red)" onclick="deleteFolder('${f.id}')">✕</button>
+      </div>
+    </div>
+  </div>`).join('');
+  html += subNotes.map(n=>{
+    const due = n.reviewDate && n.reviewDate <= todayStr;
+    return `<div class="fm-item" onclick="openNote('${n.id}')">
+      <div class="fm-head">${n.image?'🖼':((n.strokes&&n.strokes.length)?'🎨':'📝')} ${esc(n.title||'Senza titolo')}</div>
+      <div class="tiny" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((n.body||'').slice(0,50)) || (n.image?'Immagine allegata':((n.strokes&&n.strokes.length)?'Disegno a penna':'Appunto vuoto'))}</div>
+      ${searching?`<div class="tiny">📁 ${esc(getFolderPath(n.folderId).map(f=>f.name).join(' / '))}</div>`:''}
+      ${(n.tags||[]).length?`<div class="tiny">${n.tags.map(t=>'# '+esc(t)).join(' &nbsp; ')}</div>`:''}
+      <div class="fm-foot">
+        <span class="tiny">${n.reviewDate ? `<span class="pill ${due?'red':'green'}">🧠 ${parseDate(n.reviewDate).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</span>` : new Date(n.updatedAt||Date.now()).toLocaleDateString('it-IT')}</span>
+        <div onclick="event.stopPropagation()">
+          <button class="ghost sm" style="color:var(--red)" onclick="deleteNote('${n.id}')">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('fmList').innerHTML = html || `<div class="empty" style="grid-column:1/-1">${searching?'Nessun appunto trovato. Prova con meno parole o togli il filtro.':'Cartella vuota. Crea una sottocartella o un appunto.'}</div>`;
+}
+window.openFolder = id => { currentFolderId = id; renderFileManager(); };
+window.jumpToNote = id => { showTab('notes'); openNote(id); };
+document.getElementById('noteSearch').oninput = () => renderFileManager();
+document.getElementById('newFolderBtn').onclick = () => {
+  const name = prompt('Nome nuova cartella:'); if(!name || !name.trim()) return;
+  data.folders.push({ id:uid(), name:name.trim(), parentId:currentFolderId }); persist();
+};
+window.renameFolder = id => {
+  const f = data.folders.find(x=>x.id===id); if(!f) return;
+  const name = prompt('Rinomina cartella:', f.name); if(!name || !name.trim()) return;
+  f.name = name.trim(); persist();
+};
+window.deleteFolder = id => {
+  if(!confirm('Eliminare la cartella e tutto il suo contenuto?')) return;
+  const toDel = new Set([id]); let added = true;
+  while(added){ added=false; data.folders.forEach(f=>{ if(toDel.has(f.parentId)&&!toDel.has(f.id)){ toDel.add(f.id); added=true; } }); }
+  data.folders = data.folders.filter(f=>!toDel.has(f.id));
+  data.notes = data.notes.filter(n=>!toDel.has(n.folderId));
+  persist();
+};
+document.getElementById('newNoteBtn').onclick = () => {
+  const n = { id:uid(), folderId:currentFolderId, title:'Nuovo appunto', body:'', strokes:[], reviewDate:'', updatedAt:Date.now() };
+  data.notes.push(n); persist(); openNote(n.id);
+};
+window.deleteNote = id => {
+  if(!confirm('Eliminare questo appunto?')) return;
+  data.notes = data.notes.filter(n=>n.id!==id); persist();
+};
+window.openNote = id => {
+  const n = data.notes.find(x=>x.id===id); if(!n) return;
+  openNoteId = id;
+  document.getElementById('fmView').style.display = 'none';
+  document.getElementById('noteEditorView').style.display = 'grid';
+  document.getElementById('noteTitleInput').value = n.title || '';
+  document.getElementById('noteBodyInput').value = n.body || '';
+  document.getElementById('noteTagsInput').value = (n.tags||[]).join(', ');
+  strokes = JSON.parse(JSON.stringify(n.strokes || []));
+  setNoteImage(n.image || '');
+  updateReviewLabel(n.reviewDate);
+  setNoteMode('text');
+};
+function updateReviewLabel(d){
+  document.getElementById('noteReviewStatus').textContent = d ? `Previsto per il ${parseDate(d).toLocaleDateString('it-IT')}` : 'Nessun promemoria';
+}
+window.setNoteReview = days => {
+  const n = data.notes.find(x=>x.id===openNoteId); if(!n) return;
+  if(days === 0){ n.reviewDate = ''; }
+  else { const d = new Date(); d.setDate(d.getDate()+days); n.reviewDate = dateKey(d); }
+  n.updatedAt = Date.now(); updateReviewLabel(n.reviewDate); persist();
+  toast(days ? `Ripasso programmato tra ${days} giorni` : 'Promemoria rimosso');
+};
+function saveCurrentNote(silent=false){
+  const n = data.notes.find(x=>x.id===openNoteId); if(!n) return;
+  n.title = document.getElementById('noteTitleInput').value.trim() || 'Senza titolo';
+  n.body = document.getElementById('noteBodyInput').value;
+  n.tags = parseTags(document.getElementById('noteTagsInput').value);
+  n.strokes = JSON.parse(JSON.stringify(strokes));
+  n.image = noteImgData;
+  n.updatedAt = Date.now();
+  persist(); if(!silent) toast('Appunto salvato.');
+}
+document.getElementById('saveNoteBtn').onclick = () => saveCurrentNote(false);
+document.getElementById('backToFmBtn').onclick = () => {
+  saveCurrentNote(true); openNoteId = null;
+  document.getElementById('noteEditorView').style.display = 'none';
+  document.getElementById('fmView').style.display = 'block';
+  renderFileManager();
+};
+function setNoteMode(mode){
+  document.querySelectorAll('.note-tabs button').forEach(b=>b.classList.toggle('active', b.dataset.nmode===mode));
+  document.getElementById('noteTextPanel').style.display = mode==='text'?'block':'none';
+  document.getElementById('noteDrawPanel').style.display = mode==='draw'?'block':'none';
+  if(mode==='draw') setTimeout(resizeCanvas, 20);
+}
+document.querySelectorAll('.note-tabs button').forEach(b=>b.onclick=()=>setNoteMode(b.dataset.nmode));
+
+// Canvas Drawing
+const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
+function resizeCanvas(){
+  const rect = canvas.getBoundingClientRect(); if(!rect.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();
+}
+function redraw(){
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  if(noteImgEl && rect.width){
+    const r = Math.min(rect.width/noteImgEl.width, rect.height/noteImgEl.height);
+    const w = noteImgEl.width*r, h = noteImgEl.height*r;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.drawImage(noteImgEl, (rect.width-w)/2, (rect.height-h)/2, w, h);
+  }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  strokes.forEach(st=>{
+    if(!st.p.length) return;
+    ctx.beginPath(); ctx.strokeStyle = st.c; ctx.lineWidth = st.s;
+    ctx.globalAlpha = st.s >= 16 ? 0.35 : 1;
+    ctx.moveTo(st.p[0][0]*rect.width, st.p[0][1]*rect.height);
+    for(let i=1;i<st.p.length;i++) ctx.lineTo(st.p[i][0]*rect.width, st.p[i][1]*rect.height);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+}
+function getPos(e){ const r = canvas.getBoundingClientRect(); return [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]; }
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault(); canvas.setPointerCapture(e.pointerId); drawing = true;
+  currentStroke = { c: penColor, s: Number(document.getElementById('penSize').value), p: [getPos(e)] };
+  strokes.push(currentStroke); redraw();
+});
+canvas.addEventListener('pointermove', e => { if(!drawing || !currentStroke) return; e.preventDefault(); currentStroke.p.push(getPos(e)); redraw(); });
+canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+window.addEventListener('resize', () => { if(openNoteId) resizeCanvas(); });
+document.querySelectorAll('.color-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); penColor = b.dataset.col;
+});
+document.getElementById('undoStrokeBtn').onclick = () => { strokes.pop(); redraw(); };
+document.getElementById('clearCanvasBtn').onclick = () => { if(confirm('Cancellare tutto il disegno?')){ strokes=[]; redraw(); } };
+
+function downloadBlob(blob, filename){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById('exportNoteTxtBtn').onclick = () => {
+  saveCurrentNote(true);
+  const title = document.getElementById('noteTitleInput').value.trim() || 'appunto';
+  downloadBlob(new Blob([`# ${title}\n\n${document.getElementById('noteBodyInput').value}`], {type:'text/plain;charset=utf-8'}), `${title}.txt`);
+};
+document.getElementById('exportNotePngBtn').onclick = () => {
+  const title = document.getElementById('noteTitleInput').value.trim() || 'disegno';
+  const tmp = document.createElement('canvas'); tmp.width = canvas.width || 900; tmp.height = canvas.height || 500;
+  const tctx = tmp.getContext('2d'); tctx.fillStyle = '#ffffff'; tctx.fillRect(0,0,tmp.width,tmp.height);
+  tctx.drawImage(canvas, 0, 0); tmp.toBlob(b => downloadBlob(b, `${title}.png`));
+};
+
+// ==================== FLASHCARDS ====================
+document.getElementById('addFcBtn').onclick = () => {
+  const subjectId = document.getElementById('fcSub').value;
+  const front = document.getElementById('fcFront').value.trim();
+  const back = document.getElementById('fcBack').value.trim();
+  if(!front || !back){ toast('Inserisci sia domanda che risposta.'); return; }
+  data.flashcards.push({ id:uid(), subjectId, front, back, mastered:false, updatedAt:Date.now() });
+  document.getElementById('fcFront').value = ''; document.getElementById('fcBack').value = '';
+  persist(); toast('Flashcard creata!');
+};
+document.getElementById('fcFilter').onchange = () => { fcIndex = 0; fcFlipped = false; renderFlashcards(); };
+function getFilteredFc(){
+  const f = document.getElementById('fcFilter').value;
+  return f && f !== 'all' ? data.flashcards.filter(c=>c.subjectId===f) : data.flashcards;
+}
+function renderFlashcards(){
+  const cards = getFilteredFc();
+  document.getElementById('fcCount').textContent = `${cards.length} carte (${cards.filter(c=>c.mastered).length} imparate)`;
+  const today = dateKey();
+  const due = cards.filter(c=>!c.due || c.due<=today).sort((a,b)=>(a.due||'').localeCompare(b.due||'') || (a.updatedAt||0)-(b.updatedAt||0));
+  const area = document.getElementById('fcStudyArea');
+  if(!cards.length){
+    area.innerHTML = '<div class="empty">Crea la tua prima flashcard per iniziare a ripassare.</div>';
+  } else if(!due.length){
+    const next = cards.map(c=>c.due).sort()[0];
+    area.innerHTML = `<div class="empty">Ripasso di oggi completato. Prossime carte il ${parseDate(next).toLocaleDateString('it-IT')}.</div>`;
+  } else {
+    const c = due[0];
+    const sub = data.subjects.find(s=>s.id===c.subjectId);
+    const btn = (q,cls,label) => `<button class="${cls} sm" onclick="rateFc('${c.id}',${q})">${label} · ${sm2(c,q).ivl ? sm2(c,q).ivl+'g' : 'oggi'}</button>`;
+    area.innerHTML = `
+      <div class="fc-stage" onclick="flipFc()">
+        <div class="fc-label">${fcFlipped ? 'Risposta' : 'Domanda'} · ${esc(sub?sub.name:'Generale')} (${due.length} da ripassare oggi)</div>
+        <div class="fc-text">${esc(fcFlipped ? c.back : c.front)}</div>
+        <div class="tiny" style="margin-top:16px">Tocca la carta per girarla</div>
+      </div>
+      <div class="actions" style="margin-top:12px">${fcFlipped
+        ? btn(1,'danger','Non la sapevo') + btn(3,'secondary','Difficile') + btn(4,'success','Bene') + btn(5,'','Facile')
+        : '<button class="sm" onclick="flipFc()">Mostra risposta</button>'}</div>`;
+  }
+  document.getElementById('fcList').innerHTML = cards.length ? cards.map(c=>{
+    const sub = data.subjects.find(s=>s.id===c.subjectId);
+    return `<div class="item-box" style="padding:10px 14px">
+      <div>
+        <div style="font-weight:650">${esc(c.front)}</div>
+        <div class="tiny">${esc(c.back)}</div>
+        <div class="meta"><span>${esc(sub?sub.name:'Generale')}</span><span class="pill ${c.mastered?'green':'amber'}">${c.mastered?'Imparata':'In studio'}</span><span>${c.due && c.due>dateKey() ? 'Ripasso: '+parseDate(c.due).toLocaleDateString('it-IT') : 'Da ripassare oggi'}</span></div>
+      </div>
+      <button class="ghost sm" style="color:var(--red)" onclick="delFc('${c.id}')">✕</button>
+    </div>`;
+  }).join('') : '<div class="empty">Nessuna flashcard in questa selezione.</div>';
+}
+window.flipFc = () => { fcFlipped = !fcFlipped; renderFlashcards(); };
+// SM-2 adattato: q=1 dimenticata, 3 difficile, 4 bene, 5 facile
+function sm2(c,q){
+  let ef = c.ef || 2.5, reps = c.reps || 0, ivl = c.ivl || 0;
+  ef = Math.max(1.3, ef + 0.1 - (5-q)*(0.08 + (5-q)*0.02));
+  if(q < 3) return { ef, reps:0, ivl:0 };
+  if(reps === 0) ivl = q===5 ? 4 : 1;
+  else if(reps === 1) ivl = q===3 ? 3 : (q===4 ? 6 : 8);
+  else ivl = Math.max(ivl+1, Math.round(ivl * (q===3 ? 1.2 : q===4 ? ef : ef*1.3)));
+  return { ef, reps:reps+1, ivl };
+}
+window.rateFc = (id,q) => {
+  const c = data.flashcards.find(x=>x.id===id); if(!c) return;
+  Object.assign(c, sm2(c,q));
+  const d = new Date(); d.setDate(d.getDate()+c.ivl);
+  c.due = dateKey(d); c.mastered = c.ivl >= 21; c.updatedAt = Date.now();
+  fcFlipped = false; persist();
+};
+window.delFc = id => { if(!confirm('Eliminare questa flashcard?')) return; data.flashcards = data.flashcards.filter(x=>x.id!==id); persist(); };
+
+// ==================== LIBRETTO UNIVERSITARIO ====================
+document.getElementById('exDate').value = dateKey();
+document.getElementById('courseCfu').onchange = e => { data.settings.courseCfu = Number(e.target.value); persist(); };
+document.getElementById('lodeVal').onchange = e => { data.settings.lodeVal = Number(e.target.value); persist(); };
+document.getElementById('simVote').oninput = () => renderGrades();
+document.getElementById('simCfu').oninput = () => renderGrades();
+document.getElementById('addExamBtn').onclick = () => {
+  const name = document.getElementById('exName').value.trim();
+  const vote = document.getElementById('exVote').value;
+  const cfu = Number(document.getElementById('exCfu').value);
+  const date = document.getElementById('exDate').value;
+  if(!name || !cfu){ toast('Inserisci nome esame e CFU.'); return; }
+  data.exams.push({ id:uid(), name, vote, cfu, date, updatedAt:Date.now() });
+  document.getElementById('exName').value = ''; document.getElementById('exCfu').value = '';
+  persist(); toast('Esame aggiunto al libretto!');
+};
+window.delExam = id => { if(!confirm('Rimuovere esame dal libretto?')) return; data.exams = data.exams.filter(x=>x.id!==id); persist(); };
+function voteNum(v){ return v==='30L' ? (data.settings.lodeVal || 30) : Number(v); }
+function renderGrades(){
+  const totCourse = data.settings.courseCfu || 180;
+  document.getElementById('courseCfu').value = totCourse;
+  document.getElementById('lodeVal').value = data.settings.lodeVal || 30;
+  let sumCfu = 0, sumWeighted = 0, sumVotes = 0;
+  data.exams.forEach(e=>{ const v = voteNum(e.vote); sumCfu += e.cfu; sumWeighted += v*e.cfu; sumVotes += v; });
+  const wAvg = sumCfu ? sumWeighted / sumCfu : 0;
+  const aAvg = data.exams.length ? sumVotes / data.exams.length : 0;
+  const base = wAvg * 110 / 30;
+  const cfuPct = Math.min(100, Math.round(sumCfu / totCourse * 100));
+
+  document.getElementById('grWeighted').textContent = wAvg.toFixed(2).replace('.',',');
+  document.getElementById('grArith').textContent = aAvg.toFixed(2).replace('.',',');
+  document.getElementById('grBase').textContent = base.toFixed(1).replace('.',',');
+  document.getElementById('grCfu').textContent = `${sumCfu} / ${totCourse}`;
+  document.getElementById('grCfuBar').style.width = cfuPct + '%';
+  document.getElementById('grCfuPct').textContent = `${cfuPct}% del percorso`;
+
+  // Simulator
+  const sv = Number(document.getElementById('simVote').value) || 0;
+  const sc = Number(document.getElementById('simCfu').value) || 0;
+  if(sv >= 18 && sc > 0){
+    const newAvg = (sumWeighted + sv*sc) / (sumCfu + sc);
+    const newBase = newAvg * 110 / 30;
+    const diff = newAvg - wAvg;
+    const sign = diff >= 0 ? '+' : '';
+    document.getElementById('simOutput').textContent = `Nuova media: ${newAvg.toFixed(2).replace('.',',')} (${sign}${diff.toFixed(2).replace('.',',')}) · Base laurea: ${newBase.toFixed(1).replace('.',',')}/110`;
+  } else {
+    document.getElementById('simOutput').textContent = 'Inserisci voto (18-31) e CFU per simulare.';
+  }
+
+  document.getElementById('exCount').textContent = `${data.exams.length} esami`;
+  const sorted = [...data.exams].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('examList').innerHTML = sorted.length ? sorted.map(e=>`<div class="item-box" style="padding:10px 14px">
+    <div>
+      <div style="font-weight:650">${esc(e.name)}</div>
+      <div class="tiny">${e.date ? parseDate(e.date).toLocaleDateString('it-IT') : 'Senza data'} · ${e.cfu} CFU</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="pill ${e.vote==='30L'||Number(e.vote)>=27?'green':'neutral'}" style="font-size:13px">${e.vote}</span>
+      <button class="ghost sm" style="color:var(--red)" onclick="delExam('${e.id}')">✕</button>
+    </div>
+  </div>`).join('') : '<div class="empty">Nessun esame registrato nel libretto.</div>';
+}
+
+// ==================== BACKUP, SMART MERGE & GIST SYNC ====================
+function smartMerge(inc){
+  const mergeById = (cur, add) => {
+    const map = new Map((cur||[]).map(x=>[x.id, x]));
+    (add||[]).forEach(x=>{
+      const ex = map.get(x.id);
+      if(!ex || (x.updatedAt||0) >= (ex.updatedAt||0)) map.set(x.id, x);
+    });
+    return [...map.values()];
+  };
+  data.settings = { ...data.settings, ...(inc.settings||{}) };
+  data.subjects = mergeById(data.subjects, inc.subjects);
+  data.sessions = mergeById(data.sessions, inc.sessions);
+  data.folders = mergeById(data.folders, inc.folders);
+  data.notes = mergeById(data.notes, inc.notes);
+  data.flashcards = mergeById(data.flashcards, inc.flashcards);
+  data.exams = mergeById(data.exams, inc.exams);
+  persist();
+}
+
+document.getElementById('exportJsonBtn').onclick = () => {
+  downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}), `studio-x1-backup-${dateKey()}.json`);
+  localStorage.setItem(BACKUP_KEY, String(Date.now())); renderBackupBanner(); toast('Backup JSON esportato!');
+};
+document.getElementById('importMergeBtn').onclick = () => document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = e => {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      const inc = JSON.parse(ev.target.result);
+      if(!inc || typeof inc !== 'object') throw new Error();
+      smartMerge(inc); toast('Backup unito con successo (Smart Merge)!');
+    }catch(err){ toast('Errore nel file JSON.'); }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+};
+document.getElementById('exportAllMdBtn').onclick = () => {
+  let md = `# Appunti Studio (${dateKey()})\n\n`;
+  data.notes.forEach(n=>{
+    const path = getFolderPath(n.folderId).map(f=>f.name).join(' / ');
+    md += `## ${n.title} (${path})\n\n${n.body||'_Nessun testo_'}\n\n---\n\n`;
+  });
+  downloadBlob(new Blob([md], {type:'text/markdown;charset=utf-8'}), `tutti-gli-appunti-${dateKey()}.md`);
+};
+
+// Optional GitHub Gist Sync
+try{
+  const gc = JSON.parse(localStorage.getItem(GIST_KEY)||'{}');
+  if(gc.token) document.getElementById('gistToken').value = gc.token;
+  if(gc.id) document.getElementById('gistId').value = gc.id;
+}catch(e){}
+function saveGistCfg(){ localStorage.setItem(GIST_KEY, JSON.stringify({ token:document.getElementById('gistToken').value.trim(), id:document.getElementById('gistId').value.trim() })); }
+document.getElementById('gistToken').onchange = saveGistCfg;
+document.getElementById('gistId').onchange = saveGistCfg;
+
+document.getElementById('gistPushBtn').onclick = async () => {
+  const token = document.getElementById('gistToken').value.trim();
+  let id = document.getElementById('gistId').value.trim();
+  if(!token){ toast('Inserisci prima il GitHub Token.'); return; }
+  try{
+    const url = id ? `https://api.github.com/gists/${id}` : 'https://api.github.com/gists';
+    const res = await fetch(url, {
+      method: id ? 'PATCH' : 'POST',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ description: 'Studio-X1 Backup', public: false, files: { 'studio-backup.json': { content: JSON.stringify(data) } } })
+    });
+    if(!res.ok) throw new Error();
+    const json = await res.json();
+    document.getElementById('gistId').value = json.id; saveGistCfg();
+    localStorage.setItem(BACKUP_KEY, String(Date.now())); renderBackupBanner(); toast('Caricato su GitHub Cloud!');
+  }catch(e){ toast('Errore sincronizzazione Push. Controlla token/ID.'); }
+};
+document.getElementById('gistPullBtn').onclick = async () => {
+  const token = document.getElementById('gistToken').value.trim();
+  const id = document.getElementById('gistId').value.trim();
+  if(!token || !id){ toast('Inserisci sia Token che Gist ID.'); return; }
+  try{
+    const res = await fetch(`https://api.github.com/gists/${id}`, { headers: { 'Authorization': `token ${token}` } });
+    if(!res.ok) throw new Error();
+    const json = await res.json();
+    const content = json.files['studio-backup.json']?.content;
+    if(!content) throw new Error();
+    smartMerge(JSON.parse(content)); toast('Dati scaricati e uniti dal Cloud!');
+  }catch(e){ toast('Errore sincronizzazione Pull.'); }
+};
+
+// ==================== OBIETTIVO ESAMI: ORE MANCANTI ====================
+function renderExamGoals(){
+  const el = document.getElementById('ovExamGoal'); if(!el) return;
+  const today = dateKey();
+  const rows = data.subjects.filter(s=>s.examDate && daysBetween(today, s.examDate) >= 0)
+    .sort((a,b)=>a.examDate.localeCompare(b.examDate)).map(s=>{
+      const left = daysBetween(today, s.examDate);
+      const subSessions = data.sessions.filter(x=>x.subjectId===s.id);
+      const studied = sumMins(subSessions);
+      const doneToday = sumMins(subSessions.filter(x=>x.date===today));
+      let planned = 0; const base = parseDate(today);
+      for(let i=0;i<left;i++){
+        const d = new Date(base); d.setDate(base.getDate()+i);
+        const g = (s.schedule||{})[String(d.getDay())] || 0;
+        planned += i===0 ? Math.max(0, g-doneToday) : g;
+      }
+      const target = s.targetMin || (s.cfu ? s.cfu*25*60 : 0);
+      const missing = target ? Math.max(0, target-studied) : 0;
+      const perDay = target ? (left>0 ? missing/left : missing) : 0;
+      const plannedPerDay = left>0 ? planned/left : 0;
+      const badge = left<=7 ? 'red' : (left<=21 ? 'amber' : 'green');
+      let body = `<div class="tiny">Studiate finora <b>${fmtHM(studied)}</b> · Pianificate fino all'appello <b>${fmtHM(planned)}</b> · Totale previsto <b>${fmtHM(studied+planned)}</b></div>`;
+      if(target){
+        const pct = Math.min(100, Math.round((studied+planned)/target*100));
+        const gap = missing - planned;
+        const ok = gap <= 0;
+        const srcLbl = s.targetMin ? 'obiettivo impostato' : `${s.cfu} CFU × 25h`;
+        body += `<div class="progress"><i style="width:${pct}%;background:${s.color}"></i></div>
+          <div class="weekline" style="flex-wrap:wrap">
+            <span class="tiny">Obiettivo <b>${fmtHM(target)}</b> (${srcLbl}) · Mancano <b>${fmtHM(missing)}</b> · Servono ~<b>${fmtHM(perDay)}</b>/giorno${left>0?` (piano medio ${fmtHM(plannedPerDay)}/giorno)`:''}</span>
+            <span class="pill ${ok?'green':(gap>missing*0.3?'red':'amber')}">${ok ? 'Piano sufficiente' : `Mancano ${fmtHM(gap)} al piano`}</span>
+          </div>`;
+      } else {
+        body += `<div class="tiny" style="margin-top:4px">Imposta i CFU o le ore obiettivo nella materia per calcolare le ore mancanti.</div>`;
+      }
+      return `<div class="item-box" style="padding:12px 14px;grid-template-columns:1fr">
+        <div class="weekline">
+          <span style="display:flex;align-items:center;gap:8px;font-weight:650"><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>
+          <span class="pill ${badge}">${left===0 ? 'OGGI!' : `tra ${left}g`}</span>
+        </div>
+        ${body}
+      </div>`;
+    });
+  el.innerHTML = rows.length ? rows.join('') : '<div class="empty">Imposta data d\'esame (e meglio CFU o ore obiettivo) nelle Materie per vedere quante ore mancano.</div>';
+}
+
+// ==================== BLOCCHI DI STUDIO (prossimi 7 giorni) ====================
+let planBlocks = [];
+function buildPlan(){
+  const today = dateKey(), rest = new Set((data.settings.restDays||[]).map(Number));
+  const [h,m] = (document.getElementById('planStart').value || '15:00').split(':').map(Number);
+  const maxDay = (Number(document.getElementById('planMax').value) || 5) * 60;
+  const addDays = i => { const d = parseDate(today); d.setDate(d.getDate()+i); return d; };
+  const exams = data.subjects.filter(s=>s.examDate && daysBetween(today,s.examDate)>0 && (s.targetMin||s.cfu))
+    .sort((a,b)=>a.examDate.localeCompare(b.examDate)).map(s=>{
+      const studied = sumMins(data.sessions.filter(x=>x.subjectId===s.id));
+      let days = 0; for(let i=0;i<daysBetween(today,s.examDate);i++) if(!rest.has(addDays(i).getDay())) days++;
+      const missing = Math.max(0, (s.targetMin || s.cfu*25*60) - studied);
+      return { s, missing, perDay: Math.ceil(missing / Math.max(1,days) / 15) * 15 };
+    }).filter(e=>e.missing>0);
+  planBlocks = []; let short = false;
+  for(let i=0;i<7;i++){
+    const d = addDays(i), key = dateKey(d);
+    if(rest.has(d.getDay())) continue;
+    const now = new Date();
+    let at = h*60+m; if(i===0) at = Math.max(at, Math.ceil((now.getHours()*60+now.getMinutes())/15)*15);
+    let free = Math.max(0, maxDay - (i===0 ? sumMins(data.sessions.filter(x=>x.date===today)) : 0));
+    for(const e of exams){
+      if(key >= e.s.examDate) continue;
+      const done = i===0 ? sumMins(data.sessions.filter(x=>x.subjectId===e.s.id && x.date===today)) : 0;
+      const want = Math.min(Math.max(0, e.perDay-done), e.missing);
+      let left = Math.min(want, free, 1440-at);
+      if(left < want) short = true;
+      while(left > 0){
+        const len = Math.min(120,left);
+        planBlocks.push({ date:key, start:at, len, name:e.s.name });
+        at += len+15; left -= len; free -= len; e.missing -= len;
+      }
+    }
+  }
+  const hm = t => `${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+  const byDay = {}; planBlocks.forEach(b=>(byDay[b.date]=byDay[b.date]||[]).push(b));
+  document.getElementById('planOut').innerHTML = planBlocks.length
+    ? (short?'<div class="tiny">Con questo limite di ore non ci sta tutto: aumenta le ore al giorno o inizia prima.</div>':'')
+      + Object.entries(byDay).map(([k,list])=>`<div class="item-box" style="padding:10px 14px;grid-template-columns:1fr"><b>${parseDate(k).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</b>${list.map(b=>`<div class="tiny">${hm(b.start)}–${hm(b.start+b.len)} &nbsp; ${esc(b.name)}</div>`).join('')}</div>`).join('')
+      + '<button class="secondary sm" onclick="downloadPlan()">Scarica per il calendario (.ics)</button>'
+    : '<div class="empty">Nessun blocco da proporre. Controlla che le materie abbiano data d\'esame futura e CFU o ore obiettivo.</div>';
+}
+window.downloadPlan = () => {
+  const pad = n => String(n).padStart(2,'0');
+  const fmt = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const clean = t => String(t).replace(/([\\;,])/g,'\\$1').replace(/\n/g,' ');
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Studio-X1//IT'];
+  planBlocks.forEach(b=>{
+    const from = parseDate(b.date); from.setMinutes(b.start);
+    const to = new Date(from.getTime()+b.len*60000);
+    lines.push('BEGIN:VEVENT',`UID:${uid()}@studio-x1`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART:${fmt(from)}`,`DTEND:${fmt(to)}`,`SUMMARY:Studio: ${clean(b.name)}`,'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  downloadBlob(new Blob([lines.join('\r\n')],{type:'text/calendar'}),'studio-x1-blocchi.ics');
+};
+document.getElementById('planBtn').onclick = buildPlan;
+
+// ==================== STATISTICHE: GIORNI E CONCENTRAZIONE ====================
+function renderStats(){
+  const sel = document.getElementById('statsRange'); if(!sel) return;
+  let list = data.sessions;
+  if(sel.value !== 'all'){ const lim = new Date(); lim.setDate(lim.getDate()-Number(sel.value)); const k = dateKey(lim); list = list.filter(s=>s.date>=k); }
+  const total = sumMins(list);
+  const order = [1,2,3,4,5,6,0];
+  const byDay = {}; order.forEach(d=>byDay[d]={m:0,n:0,days:new Set()});
+  list.forEach(s=>{ const d = parseDate(s.date).getDay(); byDay[d].m+=s.minutes; byDay[d].n++; byDay[d].days.add(s.date); });
+  const maxM = Math.max(1, ...order.map(d=>byDay[d].m));
+  document.getElementById('statsDays').innerHTML = total ? order.map(d=>{
+    const x = byDay[d], avg = x.days.size ? x.m/x.days.size : 0;
+    return `<div class="stat-row"><div class="weekline"><span>${DAY_SHORT[d]}</span><span><b>${fmtHM(x.m)}</b> <span class="tiny">· media ${fmtHM(avg)}/giorno attivo</span></span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(x.m/maxM*100)}%;background:var(--accent)"></div></div></div>`;
+  }).join('') : '<div class="empty">Nessuna sessione nel periodo.</div>';
+
+  const groups = { high:{m:0,n:0}, med:{m:0,n:0}, low:{m:0,n:0}, none:{m:0,n:0} };
+  list.forEach(s=>{ const g = groups[s.focus] || groups.none; g.m += s.minutes; g.n++; });
+  const colors = { high:'var(--green)', med:'var(--accent)', low:'var(--amber)', none:'var(--muted)' };
+  const labels = { ...FOCUS_MAP, none:'Non indicato' };
+  document.getElementById('statsFocus').innerHTML = total ? ['high','med','low','none'].filter(k=>groups[k].n).map(k=>{
+    const g = groups[k], pct = Math.round(g.m/total*100);
+    return `<div class="stat-row"><div class="weekline"><span>${labels[k]}</span><span><b>${fmtHM(g.m)}</b> <span class="tiny">· ${pct}% · ${g.n} sess. · media ${fmtHM(g.m/g.n)}</span></span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[k]}"></div></div></div>`;
+  }).join('') : '<div class="empty">Nessuna sessione nel periodo.</div>';
+
+  const ins = document.getElementById('statsInsight');
+  if(total){
+    const best = order.slice().sort((a,b)=>byDay[b].m-byDay[a].m)[0];
+    const rated = groups.high.m + groups.med.m + groups.low.m;
+    const names = {1:'lunedì',2:'martedì',3:'mercoledì',4:'giovedì',5:'venerdì',6:'sabato',0:'domenica'};
+    let txt = `Totale nel periodo: <b>${fmtHM(total)}</b>. Giorno in cui studi di più: <b>${names[best]}</b> (${fmtHM(byDay[best].m)}).`;
+    if(rated) txt += ` Il <b>${Math.round(groups.high.m/rated*100)}%</b> del tempo valutato è stato "Concentrato" e il <b>${Math.round(groups.low.m/rated*100)}%</b> "Distratto".`;
+    ins.innerHTML = txt; ins.style.display = 'block';
+  } else ins.style.display = 'none';
+}
+document.getElementById('statsRange').onchange = renderStats;
+
+// ==================== IMPORT: TXT/MD E IMMAGINI ====================
+const readText = file => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result)); r.onerror=rej; r.readAsText(file); });
+const stripExt = n => n.replace(/\.[^.]+$/, '');
+function compressImage(file, maxSide=1400, quality=0.72){
+  return new Promise((res,rej)=>{
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, maxSide/Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', quality));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    im.src = url;
+  });
+}
+function setNoteImage(dataUrl){
+  noteImgData = dataUrl || '';
+  if(!noteImgData){ noteImgEl = null; redraw(); return; }
+  const im = new Image();
+  im.onload = () => { if(noteImgData === dataUrl){ noteImgEl = im; redraw(); } };
+  im.src = dataUrl;
+}
+function newNote(fields){ return { id:uid(), folderId:currentFolderId, title:'Senza titolo', body:'', strokes:[], image:'', reviewDate:'', updatedAt:Date.now(), ...fields }; }
+function notesFromText(text, fileName){
+  text = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  // File generato da "Esporta appunti (.md)": viene diviso in più appunti
+  if(/^# Appunti Studio/.test(text)){
+    const rootName = (data.folders.find(f=>f.id==='root')||{}).name || 'Appunti';
+    const out = [];
+    text.split(/\n---\n/).forEach((chunk,i)=>{
+      chunk = chunk.trim();
+      if(i===0) chunk = chunk.replace(/^# Appunti Studio[^\n]*\n+/,'');
+      const m = chunk.match(/^## ([^\n]+)(?:\n+([\s\S]*))?$/); if(!m) return;
+      let title = m[1].trim();
+      const pm = title.match(/\s*\(([^()]*)\)\s*$/);
+      if(pm && pm[1].split(' / ')[0].trim() === rootName) title = title.slice(0, pm.index).trim();
+      let body = (m[2]||'').trim(); if(body === '_Nessun testo_') body = '';
+      out.push(newNote({ title: title || 'Senza titolo', body }));
+    });
+    if(out.length) return out;
+  }
+  const hm = text.match(/^\s*#\s+([^\n]+)\n?/);
+  if(hm) return [newNote({ title: hm[1].trim(), body: text.slice(hm[0].length).replace(/^\n+/,'') })];
+  return [newNote({ title: stripExt(fileName) || 'Senza titolo', body: text.trim() })];
+}
+document.getElementById('importNotesBtn').onclick = () => document.getElementById('importNotesFile').click();
+document.getElementById('importNotesFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if(!files.length) return;
+  let nt = 0, ni = 0, bad = 0, lastImg = null;
+  for(const f of files){
+    try{
+      if(f.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name)){
+        const n = newNote({ title: stripExt(f.name) || 'Immagine', image: await compressImage(f) });
+        data.notes.push(n); ni++; lastImg = n;
+      } else if(/\.(txt|md|markdown)$/i.test(f.name) || f.type.startsWith('text/')){
+        const list = notesFromText(await readText(f), f.name);
+        list.forEach(n=>data.notes.push(n)); nt += list.length;
+      } else bad++;
+    }catch(err){ bad++; }
+  }
+  persist();
+  const parts = []; if(nt) parts.push(`${nt} appunt${nt===1?'o':'i'} di testo`); if(ni) parts.push(`${ni} immagin${ni===1?'e':'i'}`);
+  toast(parts.length ? `Importati: ${parts.join(' e ')}${bad?` (${bad} file ignorati)`:''}` : 'Nessun file supportato (.txt, .md, immagini).');
+  if(ni===1 && nt===0 && lastImg){ openNote(lastImg.id); setNoteMode('draw'); }
+};
+document.getElementById('importIntoNoteBtn').onclick = () => document.getElementById('importIntoNoteFile').click();
+document.getElementById('importIntoNoteFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{
+    const t = (await readText(f)).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+    const box = document.getElementById('noteBodyInput');
+    box.value = box.value.trim() ? box.value.replace(/\s+$/,'') + '\n\n' + t : t;
+    toast('Testo aggiunto. Ricorda di salvare.');
+  }catch(err){ toast('Impossibile leggere il file.'); }
+};
+document.getElementById('addImgBtn').onclick = () => document.getElementById('noteImgFile').click();
+document.getElementById('noteImgFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f || !openNoteId) return;
+  try{ setNoteImage(await compressImage(f)); saveCurrentNote(true); toast('Immagine inserita: ora puoi scriverci sopra.'); }
+  catch(err){ toast('Immagine non leggibile.'); }
+};
+document.getElementById('rmImgBtn').onclick = () => {
+  if(!noteImgData){ toast('Nessuna immagine nell\'appunto.'); return; }
+  if(confirm('Rimuovere l\'immagine di sfondo? I tratti a penna restano.')){ setNoteImage(''); saveCurrentNote(true); }
+};
+
+// ==================== IMPORT: CSV ====================
+let pendingCsvType = 'flashcards';
+function pickCsv(type){ pendingCsvType = type; document.getElementById('csvFile').click(); }
+window.pickCsv = pickCsv;
+document.getElementById('csvImportBtn').onclick = () => pickCsv(document.getElementById('csvType').value);
+const CSV_TEMPLATES = {
+  flashcards: 'materia;domanda;risposta\nAnalisi 1;Teorema di Weierstrass;Una funzione continua su [a,b] ammette massimo e minimo assoluti\nFisica 1;Seconda legge di Newton;F = m·a\n',
+  exams: 'esame;voto;cfu;data\nFisica 1;28;9;15/02/2026\nAnalisi 1;30L;12;2026-01-20\n',
+  syllabus: 'materia;argomento;fatto\nAnalisi 1;Limiti e continuità;no\nAnalisi 1;Derivate;si\n',
+  subjects: 'materia;data_esame;cfu;ore_obiettivo\nAnalisi 1;2027-01-20;12;300\nFisica 1;2027-02-10;9;\n'
+};
+document.getElementById('csvTemplateBtn').onclick = () => {
+  const t = document.getElementById('csvType').value;
+  downloadBlob(new Blob(['\uFEFF'+CSV_TEMPLATES[t]], {type:'text/csv;charset=utf-8'}), `modello-${t}.csv`);
+};
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/,'');
+  const first = text.split(/\r?\n/)[0] || '';
+  const D = [';','\t',','].map(d=>[d, first.split(d).length-1]).sort((a,b)=>b[1]-a[1])[0];
+  const delim = D[1] ? D[0] : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(q){
+      if(c === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if(c === '"') q = true;
+    else if(c === delim){ row.push(cur); cur = ''; }
+    else if(c === '\n' || c === '\r'){ if(c==='\r' && text[i+1]==='\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  row.push(cur); rows.push(row);
+  return rows.map(r=>r.map(x=>x.trim())).filter(r=>r.some(x=>x!==''));
+}
+const csvNorm = s => String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/_/g,' ').trim();
+function mapCols(rows, spec, order){
+  const head = rows[0].map(csvNorm), idx = {}; let found = 0;
+  for(const [k, al] of Object.entries(spec)){ const i = head.findIndex(h=>al.includes(h)); if(i>=0){ idx[k] = i; found++; } }
+  if(found >= 2) return { idx, body: rows.slice(1) };
+  const idx2 = {}; order.forEach((k,i)=>idx2[k]=i);
+  return { idx: idx2, body: rows };
+}
+const pad2 = n => String(n).padStart(2,'0');
+function normDate(s){
+  s = String(s||'').trim(); let m;
+  if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+  if((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/))){ const y = m[3].length===2 ? '20'+m[3] : m[3]; return `${y}-${pad2(m[2])}-${pad2(m[1])}`; }
+  return '';
+}
+function normVote(v){
+  const t = csvNorm(v);
+  if(/lode|^30 ?l$|^30 ?e ?l/.test(t)) return '30L';
+  const n = parseInt(t, 10);
+  return n>=18 && n<=30 ? String(n) : null;
+}
+const isYes = v => /^(si|yes|y|1|x|true|vero|fatto|ok)$/.test(csvNorm(v));
+function subjectIdByName(name, stats){
+  name = (name||'').trim(); if(!name) return '';
+  let s = data.subjects.find(x=>csvNorm(x.name) === csvNorm(name));
+  if(!s){
+    s = { id:uid(), name, color:PALETTE[data.subjects.length % PALETTE.length], examDate:'', cfu:0, schedule:{}, syllabus:[], updatedAt:Date.now() };
+    data.subjects.push(s); stats.newSubjects++;
+  }
+  return s.id;
+}
+function importCsvRows(type, rows){
+  const st = { added:0, skipped:0, newSubjects:0, updated:0 };
+  const cell = (r, idx, k) => idx[k] != null ? (r[idx[k]]||'').trim() : '';
+  if(type === 'flashcards'){
+    const { idx, body } = mapCols(rows, { subject:['materia','corso','subject','insegnamento'], front:['domanda','fronte','front','concetto','question','termine'], back:['risposta','retro','back','answer','formula','definizione'] }, rows[0].length>=3 ? ['subject','front','back'] : ['front','back']);
+    body.forEach(r=>{
+      const front = cell(r,idx,'front'), back = cell(r,idx,'back');
+      if(!front || !back){ st.skipped++; return; }
+      const sid = subjectIdByName(cell(r,idx,'subject'), st) || (data.subjects[0]?.id || '');
+      if(data.flashcards.some(c=>c.subjectId===sid && csvNorm(c.front)===csvNorm(front))){ st.skipped++; return; }
+      data.flashcards.push({ id:uid(), subjectId:sid, front, back, mastered:false, updatedAt:Date.now() }); st.added++;
+    });
+  } else if(type === 'exams'){
+    const { idx, body } = mapCols(rows, { name:['esame','nome','nome esame','materia','insegnamento','corso'], vote:['voto','vote','punteggio'], cfu:['cfu','crediti'], date:['data','date','data esame'] }, ['name','vote','cfu','date']);
+    body.forEach(r=>{
+      const name = cell(r,idx,'name'), vote = normVote(cell(r,idx,'vote')), cfu = Number(cell(r,idx,'cfu').replace(',','.')) || 0, date = normDate(cell(r,idx,'date'));
+      if(!name || !vote || !cfu){ st.skipped++; return; }
+      if(data.exams.some(e=>csvNorm(e.name)===csvNorm(name) && e.vote===vote && e.cfu===cfu && (e.date||'')===date)){ st.skipped++; return; }
+      data.exams.push({ id:uid(), name, vote, cfu, date, updatedAt:Date.now() }); st.added++;
+    });
+  } else if(type === 'syllabus'){
+    const { idx, body } = mapCols(rows, { subject:['materia','corso','insegnamento'], topic:['argomento','capitolo','topic','programma','titolo'], done:['fatto','completato','done','svolto','studiato'] }, ['subject','topic','done']);
+    body.forEach(r=>{
+      const topic = cell(r,idx,'topic'), sname = cell(r,idx,'subject');
+      if(!topic || !sname){ st.skipped++; return; }
+      const sid = subjectIdByName(sname, st), sub = data.subjects.find(x=>x.id===sid);
+      sub.syllabus = sub.syllabus || [];
+      if(sub.syllabus.some(x=>csvNorm(x.text)===csvNorm(topic))){ st.skipped++; return; }
+      sub.syllabus.push({ id:uid(), text:topic, done:isYes(cell(r,idx,'done')) }); sub.updatedAt = Date.now(); st.added++;
+    });
+  } else if(type === 'subjects'){
+    const { idx, body } = mapCols(rows, { name:['materia','nome','corso','insegnamento','esame'], date:['data','data esame','appello','data appello'], cfu:['cfu','crediti'], hours:['ore','ore obiettivo','ore totali','target'] }, ['name','date','cfu','hours']);
+    body.forEach(r=>{
+      const name = cell(r,idx,'name'); if(!name){ st.skipped++; return; }
+      const before = data.subjects.length, sid = subjectIdByName(name, st), sub = data.subjects.find(x=>x.id===sid);
+      const date = normDate(cell(r,idx,'date')), cfu = Number(cell(r,idx,'cfu').replace(',','.')) || 0, hrs = toMins(cell(r,idx,'hours'));
+      if(date) sub.examDate = date; if(cfu) sub.cfu = cfu; if(hrs) sub.targetMin = hrs; sub.updatedAt = Date.now();
+      if(data.subjects.length > before) st.added++; else st.updated++;
+    });
+    st.newSubjects = 0;
+  }
+  return st;
+}
+document.getElementById('csvFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{
+    const rows = parseCSV(await readText(f));
+    if(rows.length < 1) throw new Error('vuoto');
+    const type = pendingCsvType, st = importCsvRows(type, rows);
+    if(!st.added && !st.updated){ toast(`Nessuna riga importata (${st.skipped} scartate o già presenti). Controlla le colonne.`); return; }
+    persist();
+    toast(`CSV importato: ${st.added} nuov${st.added===1?'a riga':'e righe'}${st.updated?`, ${st.updated} aggiornate`:''}${st.skipped?`, ${st.skipped} saltate`:''}${st.newSubjects?`, ${st.newSubjects} materie create`:''}.`);
+  }catch(err){ toast('File CSV non leggibile.'); }
+};
+
+// ==================== OBIETTIVI, SERIE E PROMEMORIA BACKUP ====================
+function renderGoals(){
+  const el = document.getElementById('goalBars'); if(!el) return;
+  const today = dateKey(), dGoal = data.settings.dailyGoal || 0, wGoal = data.settings.weeklyGoal || 0;
+  const rest = new Set((data.settings.restDays||[]).map(Number));
+  const isRest = k => rest.has(parseDate(k).getDay());
+  const mins = {}; data.sessions.forEach(x=>{ mins[x.date] = (mins[x.date]||0) + x.minutes; });
+  const at = k => mins[k] || 0;
+
+  document.getElementById('restDays').innerHTML = [1,2,3,4,5,6,0].map(d=>
+    `<label class="day-tag" style="cursor:pointer"><input type="checkbox" ${rest.has(d)?'checked':''} onchange="toggleRest(${d})" style="margin:0;accent-color:var(--accent)"> ${DAY_SHORT[d]}</label>`).join('');
+
+  // Oggi e settimana
+  const wd = weekDates(), weekTot = wd.reduce((a,k)=>a+at(k),0), todayTot = at(today);
+  const dPct = dGoal ? Math.round(todayTot/dGoal*100) : 0, wPct = wGoal ? Math.round(weekTot/wGoal*100) : 0;
+  document.getElementById('gTodayPct').textContent = dGoal ? dPct+'%' : '—';
+  document.getElementById('gTodayBar').style.width = Math.min(100,dPct)+'%';
+  document.getElementById('gTodayDetail').textContent = dGoal ? `${fmtHM(todayTot)} su ${fmtShortH(dGoal)}${todayTot<dGoal?` · mancano ${fmtHM(dGoal-todayTot)}`:' · obiettivo raggiunto ✅'}` : 'Imposta un obiettivo giornaliero.';
+  document.getElementById('gWeekPct').textContent = wGoal ? wPct+'%' : '—';
+  document.getElementById('gWeekBar').style.width = Math.min(100,wPct)+'%';
+  document.getElementById('gWeekDetail').textContent = wGoal ? `${fmtHM(weekTot)} su ${fmtShortH(wGoal)}` : 'Imposta un obiettivo settimanale.';
+  const daysLeft = wd.filter(k=>k>=today && !isRest(k)).length;
+  const hint = document.getElementById('gHint');
+  if(!wGoal && !dGoal) hint.textContent = 'Imposta almeno un obiettivo: la Panoramica e questa pagina lo useranno per misurare i progressi.';
+  else if(wGoal && weekTot>=wGoal) hint.textContent = '🎉 Obiettivo settimanale raggiunto!';
+  else if(wGoal && daysLeft>0) hint.textContent = `Per chiudere la settimana servono ~${fmtHM((wGoal-weekTot)/daysLeft)} al giorno per ${daysLeft} giorn${daysLeft===1?'o':'i'} (riposi esclusi).`;
+  else if(wGoal) hint.textContent = `Settimana quasi finita: mancano ${fmtHM(wGoal-weekTot)} all'obiettivo.`;
+  else hint.textContent = dGoal && todayTot>=dGoal ? '🎉 Obiettivo di oggi raggiunto!' : 'Continua così: ogni sessione conta.';
+
+  // Serie
+  let cur = 0, best = 0;
+  if(dGoal){
+    const first = data.sessions.length ? data.sessions.reduce((a,x)=>x.date<a?x.date:a, today) : today;
+    let run = 0; const d = parseDate(first), end = parseDate(today);
+    for(; d<=end; d.setDate(d.getDate()+1)){
+      const k = dateKey(d);
+      if(isRest(k)) continue;
+      if(at(k) >= dGoal){ run++; best = Math.max(best, run); }
+      else if(k !== today) run = 0;
+    }
+    cur = run;
+  }
+  document.getElementById('gStreak').textContent = `🔥 Serie: ${cur} giorn${cur===1?'o':'i'}`;
+  document.getElementById('gBest').textContent = `Record: ${best}`;
+
+  // Ultimi 14 giorni
+  const days = Array.from({length:14},(_,i)=>{ const x = new Date(); x.setDate(x.getDate()-(13-i)); return dateKey(x); });
+  const maxM = Math.max(1, dGoal, ...days.map(at)) * 1.1;
+  el.innerHTML = days.map(k=>{
+    const m = at(k), cls = isRest(k) ? 'rest' : (dGoal && m>=dGoal ? 'ok' : '');
+    return `<div class="gb ${cls}" title="${parseDate(k).toLocaleDateString('it-IT')} · ${fmtHM(m)}"><i style="height:${Math.round(m/maxM*100)}%"></i></div>`;
+  }).join('');
+  const line = document.getElementById('goalLine');
+  if(dGoal){ line.style.display = 'block'; line.style.bottom = (dGoal/maxM*100)+'%'; } else line.style.display = 'none';
+  document.getElementById('goalLabels').innerHTML = days.map(k=>`<span>${DAY_SHORT[parseDate(k).getDay()][0]}<br>${at(k)?fmtShortH(at(k)):'·'}</span>`).join('');
+
+  // Ultime 8 settimane
+  const mon = new Date(); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  let ok = 0; const rows = [];
+  for(let i=0;i<8;i++){
+    const st = new Date(mon); st.setDate(mon.getDate()-7*i);
+    let tot = 0; for(let j=0;j<7;j++){ const x = new Date(st); x.setDate(st.getDate()+j); tot += at(dateKey(x)); }
+    const end = new Date(st); end.setDate(st.getDate()+6);
+    const pct = wGoal ? Math.round(tot/wGoal*100) : 0, hit = wGoal && tot>=wGoal;
+    if(hit) ok++;
+    rows.push(`<div>
+      <div class="weekline"><span>${i===0?'<b>Questa settimana</b>':`${st.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} – ${end.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}`}</span>
+        <span><b>${fmtHM(tot)}</b>${wGoal?` su ${fmtShortH(wGoal)} · <span class="pill ${hit?'green':(i===0?'neutral':'amber')}">${pct}%</span>`:''}</span></div>
+      <div class="progress"><i style="width:${Math.min(100,pct)}%;background:${hit?'var(--green)':'var(--accent)'}"></i></div></div>`);
+  }
+  document.getElementById('goalWeeks').innerHTML = rows.join('');
+  document.getElementById('gWeeksOk').textContent = wGoal ? `Settimane centrate: ${ok}/8` : 'Settimane centrate: —';
+}
+window.toggleRest = d => {
+  const set = new Set((data.settings.restDays||[]).map(Number));
+  set.has(d) ? set.delete(d) : set.add(d);
+  data.settings.restDays = [...set]; persist();
+};
+document.getElementById('goalFromPlanBtn').onclick = () => {
+  const weekly = data.subjects.reduce((a,s)=>a+subGoalWeek(s),0);
+  if(!weekly){ toast('Nessun piano nelle materie: assegna prima le ore ai giorni.'); return; }
+  const studyDays = new Set(); data.subjects.forEach(s=>Object.keys(s.schedule||{}).forEach(d=>{ if(s.schedule[d]) studyDays.add(d); }));
+  data.settings.weeklyGoal = weekly;
+  data.settings.dailyGoal = Math.round(weekly/Math.max(1, studyDays.size));
+  persist(); toast(`Obiettivi impostati: ${fmtHM(weekly)}/sett · ${fmtHM(data.settings.dailyGoal)}/giorno`);
+};
+function renderBackupBanner(){
+  const el = document.getElementById('backupBanner'); if(!el) return;
+  const hasData = data.sessions.length || data.notes.length || data.flashcards.length || data.exams.length;
+  const last = Number(localStorage.getItem(BACKUP_KEY)) || 0;
+  const days = last ? Math.floor((Date.now()-last)/864e5) : null;
+  if(hasData && (days===null || days>=7)){
+    el.innerHTML = `💾 ${days===null ? 'Non hai ancora fatto nessun backup.' : `Ultimo backup ${days} giorni fa.`} I dati stanno solo in questo browser. <button class="sm" style="margin-left:6px" onclick="document.getElementById('exportJsonBtn').click()">Esporta ora</button>`;
+    el.style.display = 'block';
+  } else el.style.display = 'none';
+}
+
+// ==================== PWA (offline) ====================
+(function(){
+  const status = document.getElementById('pwaStatus'), installBtn = document.getElementById('installBtn');
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installBtn.style.display = 'inline-block'; });
+  installBtn.onclick = async () => { if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; installBtn.style.display = 'none'; };
+  if(!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)){
+    status.textContent = 'La modalità offline funziona solo quando la pagina è aperta da un indirizzo https (es. GitHub Pages), non da file locale.';
+    return;
+  }
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const done = () => { status.textContent = '✅ Modalità offline attiva: dopo il primo caricamento l\'app si apre anche senza connessione. I dati restano sul dispositivo.'; };
+    if(reg.active) done(); else navigator.serviceWorker.ready.then(done);
+  }).catch(() => { status.textContent = 'Modalità offline non disponibile: carica anche sw.js e manifest.webmanifest accanto a index.html.'; });
+})();
+
+// Init
+renderDraftDays();
+render();
+</script>
+</body>
+</html>
