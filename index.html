@@ -22,6 +22,61 @@
   --accent:#8274f2;--soft:#282447;--green:#34d399;--green-soft:#132e27;--amber:#fbbf24;--amber-soft:#332814;--red:#f87171;--red-soft:#361b20;
   --shadow:0 2px 8px rgba(0,0,0,.35);
 }
+[data-theme="sepia"]{
+  --bg:#f4ecd8;--panel:#fbf6e9;--panel2:#efe5cc;--ink:#3b2f21;--muted:#7b6b58;--line:#dfd3b7;
+  --accent:#9a5b25;--soft:#f2e2ca;--green:#2d6a4f;--green-soft:#e1efe7;--amber:#b45309;--amber-soft:#fae8c8;--red:#b53838;--red-soft:#f7dfdf;
+  --shadow:0 1px 4px rgba(59,47,33,.08);
+}
+[data-theme="sage"]{
+  --bg:#f1f5f1;--panel:#ffffff;--panel2:#e8f0e8;--ink:#1d2b22;--muted:#5c7063;--line:#d5e2d6;
+  --accent:#2d7a58;--soft:#e1f3ea;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--red:#be3a46;--red-soft:#fee2e2;
+  --shadow:0 1px 4px rgba(29,43,34,.07);
+}
+[data-theme="ocean"]{
+  --bg:#eef4fa;--panel:#ffffff;--panel2:#e4eef8;--ink:#162436;--muted:#5c718a;--line:#d1e0f0;
+  --accent:#1d6fd6;--soft:#e0effe;--green:#0f8a6c;--green-soft:#dff7f0;--amber:#c27803;--amber-soft:#fef3c7;--red:#c83e4d;--red-soft:#fde8e8;
+  --shadow:0 1px 4px rgba(22,36,54,.07);
+}
+[data-theme="rose"]{
+  --bg:#faf2f4;--panel:#ffffff;--panel2:#f6e8ec;--ink:#2d1c22;--muted:#7f626c;--line:#ebd5dc;
+  --accent:#c93b6b;--soft:#fce7ef;--green:#1f8262;--green-soft:#e4f7f0;--amber:#c4700a;--amber-soft:#fef3c7;--red:#c83246;--red-soft:#fee2e6;
+  --shadow:0 1px 4px rgba(45,28,34,.07);
+}
+[data-theme="lavender"]{
+  --bg:#f4f2fa;--panel:#ffffff;--panel2:#ece8f7;--ink:#231e36;--muted:#6d6588;--line:#dcd5ef;
+  --accent:#7c4dff;--soft:#ede7ff;--green:#1d8564;--green-soft:#e5f7f0;--amber:#c77708;--amber-soft:#fef3c7;--red:#c74354;--red-soft:#fde8eb;
+  --shadow:0 1px 4px rgba(35,30,54,.07);
+}
+[data-theme="oled"]{
+  --bg:#000000;--panel:#0b0c10;--panel2:#14161e;--ink:#f4f6fa;--muted:#8d94a6;--line:#1f2330;
+  --accent:#8b7cf6;--soft:#1c1836;--green:#34d399;--green-soft:#0d261f;--amber:#fbbf24;--amber-soft:#2b200c;--red:#f87171;--red-soft:#2d1217;
+  --shadow:0 2px 10px rgba(0,0,0,.65);
+}
+[data-theme="midnight"]{
+  --bg:#0c1322;--panel:#131d33;--panel2:#1b2845;--ink:#e8f0fc;--muted:#8fa3c4;--line:#253559;
+  --accent:#38bdf8;--soft:#122e47;--green:#34d399;--green-soft:#0e2e2b;--amber:#fbbf24;--amber-soft:#332612;--red:#fb7185;--red-soft:#381827;
+  --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+[data-theme="nord"]{
+  --bg:#242933;--panel:#2e3440;--panel2:#3b4252;--ink:#eceff4;--muted:#a3b1c6;--line:#434c5e;
+  --accent:#88c0d0;--soft:#344854;--green:#a3be8c;--green-soft:#2f3e31;--amber:#ebcb8b;--amber-soft:#423b2c;--red:#bf616a;--red-soft:#432a30;
+  --shadow:0 2px 8px rgba(0,0,0,.3);
+}
+[data-theme="forest"]{
+  --bg:#0e1713;--panel:#15221c;--panel2:#1d2e26;--ink:#e7f2ec;--muted:#8fa89b;--line:#273d33;
+  --accent:#34d399;--soft:#14362a;--green:#4ade80;--green-soft:#153622;--amber:#facc15;--amber-soft:#332d12;--red:#f87171;--red-soft:#381a1d;
+  --shadow:0 2px 10px rgba(0,0,0,.42);
+}
+[data-theme="sunset"]{
+  --bg:#181316;--panel:#221b1f;--panel2:#2d2329;--ink:#f7ece9;--muted:#b29da4;--line:#3e3038;
+  --accent:#f59e0b;--soft:#3b2a14;--green:#34d399;--green-soft:#152f27;--amber:#fbbf24;--amber-soft:#3d2d12;--red:#fb7185;--red-soft:#3d1b24;
+  --shadow:0 2px 10px rgba(0,0,0,.42);
+}
+[data-theme="sakura-dark"]{
+  --bg:#17121b;--panel:#211a27;--panel2:#2c2335;--ink:#f5edf9;--muted:#ad9bb8;--line:#3d314a;
+  --accent:#f472b6;--soft:#3b1e34;--green:#34d399;--green-soft:#142f28;--amber:#fbbf24;--amber-soft:#362814;--red:#fb7185;--red-soft:#3b1a26;
+  --shadow:0 2px 10px rgba(0,0,0,.42);
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 button,input,select,textarea{font:inherit}
@@ -180,7 +235,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202431;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px}
 .app-version{text-align:center;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:.08em;color:var(--muted);opacity:.72;margin:-6px 0 10px;user-select:none}
 .water-pill{position:fixed;top:22px;left:50%;z-index:90;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 13px;border-radius:999px;background:linear-gradient(135deg,#e0f2fe 0%,#f0f9ff 100%);color:#0c4a6e;border:1.5px solid #7dd3fc;box-shadow:0 12px 32px rgba(14,165,233,.26),0 2px 6px rgba(12,74,110,.08);cursor:pointer;user-select:none;opacity:0;pointer-events:none;transition:transform .58s cubic-bezier(.22,1.28,.36,1),opacity .35s ease;will-change:transform,opacity}
-[data-theme="dark"] .water-pill{background:linear-gradient(135deg,#0c2d48 0%,#0f172a 100%);color:#e0f2fe;border-color:#38bdf8;box-shadow:0 14px 36px rgba(2,132,199,.38)}
+[data-dark="1"] .water-pill{background:linear-gradient(135deg,#0c2d48 0%,#0f172a 100%);color:#e0f2fe;border-color:#38bdf8;box-shadow:0 14px 36px rgba(2,132,199,.38)}
 .water-pill.from-left{transform:translate(calc(-50% - 100vw),0) scale(.92)}
 .water-pill.from-right{transform:translate(calc(-50% + 100vw),0) scale(.92)}
 .water-pill.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
@@ -191,7 +246,122 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
 .water-txt strong{font-size:14px;font-weight:750;letter-spacing:-.01em}
 .water-txt span{font-size:10.5px;opacity:.75;font-weight:500}
 @keyframes waterBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.5px) scale(1.06)}}
-[data-theme="dark"] .toast{background:#eef0f6;color:#11131a}
+/* Markdown Toolbar & Preview */
+.md-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;padding:7px 9px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.md-mode{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.md-mode button{background:transparent;color:var(--muted);padding:4px 10px;font-size:12px;border-radius:7px;font-weight:650}
+.md-mode button.active{background:var(--accent);color:#fff}
+.md-fmt{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.md-fmt button{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:4px 8px;font-size:11.5px;border-radius:7px;font-weight:650}
+.md-fmt button:hover{border-color:var(--accent);color:var(--accent)}
+.md-preview{min-height:280px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);line-height:1.68;font-size:14.5px;overflow-wrap:anywhere}
+.md-preview h1,.md-preview h2,.md-preview h3{margin:14px 0 8px;line-height:1.25}
+.md-preview h1{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.md-preview h2{font-size:17.5px}
+.md-preview h3{font-size:15px;color:var(--accent)}
+.md-preview p{margin:0 0 10px}
+.md-preview ul,.md-preview ol{margin:0 0 10px;padding-left:22px}
+.md-preview li{margin:4px 0}
+.md-preview blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink)}
+.md-preview code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);padding:1px 5px;border-radius:6px}
+.md-preview pre{background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:10px;overflow-x:auto;margin:10px 0}
+.md-preview pre code{border:0;background:transparent;padding:0}
+.md-preview mark{background:#fef08a;color:#1c1f2b;padding:1px 4px;border-radius:4px}
+[data-dark="1"] .md-preview mark{background:#854d0e;color:#fef9c3}
+.md-preview hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.md-check{list-style:none;margin-left:-18px}
+/* SRS Stats Bar */
+.fc-srs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:12px}
+.fc-kbd{font-size:10px;opacity:.7;margin-left:4px;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.12)}
+/* Exam Calendar & Timeline */
+.cal-split{display:grid;grid-template-columns:310px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.cal-split{grid-template-columns:1fr}}
+.cal-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700;font-size:14px;text-transform:capitalize}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{font-size:10.5px;color:var(--muted);font-weight:700;padding:4px 0}
+.cal-day{position:relative;min-height:34px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);cursor:default;border:1px solid transparent;transition:background .12s,border-color .12s}
+.cal-day.empty{visibility:hidden}
+.cal-day.today{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:800}
+.cal-day.has-ev{cursor:pointer;background:var(--panel);border-color:var(--line)}
+.cal-day.has-ev:hover,.cal-day.selected{border-color:var(--accent);background:var(--soft)}
+.cal-dots{display:flex;gap:2px;margin-top:2px;justify-content:center}
+.cal-dots i{width:5px;height:5px;border-radius:50%;display:block}
+.cal-detail{margin-top:10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:12px;display:none}
+.tl-list{position:relative;display:grid;gap:10px;padding-left:18px}
+.tl-list::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl-item{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tl-item::before{content:'';position:absolute;left:-17px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--tl-col,var(--accent));border:2px solid var(--panel)}
+.tl-item.passed{opacity:.82}
+/* Quick Capture Tabs */
+.qc-tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:4px;border-radius:11px}
+.qc-tabs button{flex:1;background:transparent;color:var(--muted);padding:7px 10px;font-size:13px;border-radius:8px;font-weight:650}
+.qc-tabs button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+/* Note Typography Customization */
+[data-note-font="serif"] #noteBodyInput,[data-note-font="serif"] #noteMdPreview{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif}
+[data-note-font="mono"] #noteBodyInput,[data-note-font="mono"] #noteMdPreview{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-note-size="lg"] #noteBodyInput,[data-note-size="lg"] #noteMdPreview{font-size:17px;line-height:1.72}
+[data-note-size="xl"] #noteBodyInput,[data-note-size="xl"] #noteMdPreview{font-size:19px;line-height:1.78}
+/* Customize Theme Cards */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.theme-card{display:flex;flex-direction:column;gap:8px;padding:11px;border-radius:14px;background:var(--panel2);border:2px solid var(--line);color:var(--ink);text-align:left;transition:transform .12s,border-color .15s}
+.theme-card:hover{border-color:var(--accent);filter:none}
+.theme-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.theme-swatch{height:44px;border-radius:10px;padding:7px;display:flex;align-items:flex-end;justify-content:space-between;border:1px solid rgba(128,128,128,.22);overflow:hidden}
+.theme-swatch-card{width:54%;height:100%;border-radius:6px;display:flex;align-items:center;padding:0 6px;gap:4px}
+.theme-swatch-dot{width:14px;height:14px;border-radius:50%;flex:none}
+.theme-name{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.theme-tag{font-size:10px;color:var(--muted);font-weight:600}
+.opt-pills{display:flex;flex-wrap:wrap;gap:8px}
+.opt-pills button{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:650}
+.opt-pills button.active{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+/* Global Search / Command Palette */
+.cmd-modal{max-width:560px;padding:14px;gap:10px}
+.cmd-input-wrap{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:4px 10px}
+.cmd-input-wrap:focus-within{border-color:var(--accent)}
+.cmd-input-wrap input{border:0;background:transparent;padding:8px 4px;width:100%;outline:none!important;min-height:36px!important}
+.cmd-list{max-height:56dvh;overflow-y:auto;display:grid;gap:4px}
+.cmd-sec{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 8px 3px}
+.cmd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;color:var(--ink);padding:10px 12px;border-radius:11px;font-weight:550;min-height:42px!important}
+.cmd-item:hover,.cmd-item.sel{background:var(--soft);color:var(--accent);filter:none}
+.cmd-item-sub{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px}
+#globalSearchBtn{min-width:38px;padding:6px 10px}
+/* Flashcard Touch Swipe */
+.fc-stage{position:relative;overflow:hidden;touch-action:pan-y;will-change:transform}
+.fc-stage.swiping{transition:none!important}
+.fc-swipe-badge{position:absolute;top:14px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .08s}
+.fc-swipe-badge.left{left:14px;background:var(--red-soft);color:var(--red);border:1.5px solid var(--red)}
+.fc-swipe-badge.right{right:14px;background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+/* Print / PDF Clean Layout */
+#printSheet{display:none}
+@media print{
+  @page{margin:16mm 14mm}
+  body{background:#fff!important;color:#111!important;font-size:12pt!important}
+  body > *:not(#printSheet){display:none!important}
+  #printSheet{display:block!important;font-family:Inter,system-ui,-apple-system,sans-serif;color:#111;line-height:1.55}
+  .pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #202431;padding-bottom:8px;margin-bottom:16px}
+  .pr-title{font-size:20pt;font-weight:800;margin:0;color:#111}
+  .pr-meta{font-size:9.5pt;color:#555;margin-top:4px}
+  .pr-brand{font-size:9pt;color:#666;font-family:monospace}
+  .pr-body h1{font-size:16pt;margin:14px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}
+  .pr-body h2{font-size:13.5pt;margin:12px 0 5px}
+  .pr-body h3{font-size:11.5pt;margin:10px 0 4px}
+  .pr-body p,.pr-body li{margin:0 0 6px}
+  .pr-body blockquote{border-left:3px solid #6657d9;padding:4px 10px;background:#f7f7fb;margin:8px 0}
+  .pr-body code{background:#f2f3f7;padding:1px 4px;border-radius:3px;font-size:10pt}
+  .pr-body pre{background:#f5f6f9;padding:8px 10px;border:1px solid #e2e4ec;border-radius:6px;white-space:pre-wrap}
+  .pr-body mark{background:#fef08a;padding:0 3px}
+  .pr-img{max-width:100%;border:1px solid #d9dce6;border-radius:8px;margin-top:14px;page-break-inside:avoid}
+  .pr-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .pr-metric{border:1px solid #d5d8e2;border-radius:8px;padding:8px 10px}
+  .pr-metric small{display:block;font-size:8.5pt;color:#555;text-transform:uppercase}
+  .pr-metric strong{font-size:15pt;color:#111}
+  .pr-table{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:8px}
+  .pr-table th,.pr-table td{border-bottom:1px solid #dcdfe8;padding:7px 8px;text-align:left}
+  .pr-table th{background:#f4f5f9;font-weight:700}
+  .pr-badge{display:inline-block;padding:2px 7px;border-radius:99px;background:#eef0f8;font-weight:700;font-size:9.5pt}
+}
+[data-dark="1"] .toast{background:#eef0f6;color:#11131a}
 
 @media(max-width:820px){
   .shell{padding:16px 12px 54px}
@@ -210,7 +380,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
 </head>
 <body>
 <main class="shell">
-  <div class="app-version" aria-label="Versione app">version // 3.1</div>
+  <div class="app-version" aria-label="Versione app">version // 3.3</div>
   <header class="top">
     <div>
       <div class="brand">Studio<span>-X1</span></div>
@@ -218,6 +388,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
     </div>
     <div class="top-right">
       <div class="pill" id="weekLabel">Settimana corrente</div>
+      <button class="secondary sm" id="globalSearchBtn" onclick="openCmdPalette()" title="Cerca ovunque (Ctrl+K)" aria-label="Cerca ovunque">🔍</button>
       <button class="secondary sm" id="themeToggleBtn" title="Cambia tema">🌙 Scuro</button>
     </div>
   </header>
@@ -277,6 +448,9 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
         <button id="resumeBtn" class="secondary" disabled>Riprendi</button>
         <button id="saveBtn" class="secondary" disabled>Stop e salva</button>
       </div>
+      <div style="margin-top:10px">
+        <button class="ghost sm" id="quickCaptureBtn" onclick="openQuickCapture('fc')" title="Annota un concetto o una flashcard senza fermare il timer (Alt+Q)">⚡ Cattura rapida (Nota / Flashcard)</button>
+      </div>
       <div class="notice" id="timerNote">Il timer continua a contare anche a schermo bloccato su iOS.</div>
     </div>
 
@@ -312,6 +486,27 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
         <button class="sm" id="planBtn">Proponi quando studiare</button>
       </div>
       <div id="planOut" class="list" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="weekline" style="margin-bottom:12px">
+        <h2 style="margin:0">📅 Calendario & Timeline appelli</h2>
+        <span class="tiny">Materie pianificate e libretto</span>
+      </div>
+      <div class="cal-split">
+        <div class="cal-box">
+          <div class="cal-nav">
+            <button class="ghost sm" id="calPrevBtn" aria-label="Mese precedente">‹</button>
+            <span id="calMonthLabel"></span>
+            <button class="ghost sm" id="calNextBtn" aria-label="Mese successivo">›</button>
+          </div>
+          <div class="cal-grid" id="examCalGrid"></div>
+          <div class="cal-detail" id="calDayDetail"></div>
+        </div>
+        <div>
+          <div id="examTimeline" class="tl-list"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -463,6 +658,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
         <div class="actions">
           <button class="secondary sm" id="exportNoteTxtBtn">Esporta .txt</button>
           <button class="secondary sm" id="exportNotePngBtn">Esporta disegno .png</button>
+          <button class="secondary sm" id="printNoteBtn" onclick="printCurrentNote()">🖨 Stampa / PDF</button>
           <button class="sm" id="saveNoteBtn">Salva</button>
         </div>
       </div>
@@ -489,11 +685,28 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
         <button data-nmode="draw">Penna / Disegno</button>
       </div>
       <div id="noteTextPanel">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
-          <button class="ghost sm" id="importIntoNoteBtn">⬆ Aggiungi testo da file (.txt / .md)</button>
-          <input type="file" id="importIntoNoteFile" accept=".txt,.md,.markdown,text/plain,text/markdown" style="display:none">
+        <div class="md-bar">
+          <div class="md-mode" role="group" aria-label="Modalità testo">
+            <button class="active" id="mdEditBtn" onclick="setNoteTextMode('edit')">Modifica</button>
+            <button id="mdPreviewBtn" onclick="setNoteTextMode('preview')">Anteprima</button>
+          </div>
+          <div class="md-fmt" id="mdFmtTools">
+            <button type="button" onclick="mdWrap('## ','','Titolo')" title="Titolo">H2</button>
+            <button type="button" onclick="mdWrap('**','**','grassetto')" title="Grassetto"><b>B</b></button>
+            <button type="button" onclick="mdWrap('*','*','corsivo')" title="Corsivo"><i>I</i></button>
+            <button type="button" onclick="mdWrap('==','==','evidenziato')" title="Evidenziazione">Evid</button>
+            <button type="button" onclick="mdWrap('- ','','voce')" title="Elenco puntato">• Lista</button>
+            <button type="button" onclick="mdWrap('> ','','citazione')" title="Citazione">❝</button>
+            <button type="button" onclick="mdWrap('`','`','formula')" title="Codice / Formula">&lt;/&gt;</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-left:auto;flex-wrap:wrap">
+            <button type="button" class="secondary sm" id="selToFcBtn" onclick="selectionToFlashcard()" title="Trasforma il testo selezionato in una flashcard">⚡ Selezione → Flashcard</button>
+            <button type="button" class="ghost sm" id="importIntoNoteBtn">⬆ Importa .txt/.md</button>
+            <input type="file" id="importIntoNoteFile" accept=".txt,.md,.markdown,text/plain,text/markdown" style="display:none">
+          </div>
         </div>
-        <textarea id="noteBodyInput" rows="13" placeholder="Scrivi qui i tuoi appunti..."></textarea>
+        <textarea id="noteBodyInput" rows="13" placeholder="Scrivi qui i tuoi appunti (supporta Markdown: ## Titolo, **grassetto**, ==evidenziato==, > citazioni, - liste)..."></textarea>
+        <div id="noteMdPreview" class="md-preview" style="display:none"></div>
       </div>
       <div id="noteDrawPanel" style="display:none">
         <div class="draw-studio" id="drawStudio">
@@ -638,6 +851,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
           <h2 style="margin:0">Modalità ripasso</h2>
           <select id="fcFilter" style="width:auto;padding:6px 10px;font-size:12px"></select>
         </div>
+        <div class="fc-srs-bar" id="fcSrsBar"></div>
         <div id="fcStudyArea"></div>
       </div>
     </div>
@@ -721,7 +935,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
     </div>
 
     <div class="card">
-      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">Esami registrati</h2><span style="display:flex;gap:8px;align-items:center"><span class="muted" id="exCount">0 esami</span><button class="secondary sm" onclick="pickCsv('exams')">⬆ Importa CSV</button></span></div>
+      <div class="weekline" style="margin-bottom:10px"><h2 style="margin:0">Esami registrati</h2><span style="display:flex;gap:8px;align-items:center"><span class="muted" id="exCount">0 esami</span><button class="secondary sm" onclick="printGradesReport()">🖨 PDF</button><button class="secondary sm" onclick="pickCsv('exams')">⬆ Importa CSV</button></span></div>
       <div id="examList" class="list"></div>
     </div>
   </section>
@@ -836,7 +1050,65 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
       </details>
     </div>
   </section>
+  <!-- ==================== 7. PERSONALIZZA ==================== -->
+  <section class="view" id="customize">
+    <div class="card" style="margin-bottom:16px">
+      <div class="weekline" style="margin-bottom:12px">
+        <h2 style="margin:0">🎨 Temi & Colori</h2>
+        <span class="tiny" id="activeThemeLabel">Chiaro Indaco</span>
+      </div>
+      <div class="tiny" style="margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Temi Chiari</div>
+      <div class="theme-grid" id="lightThemeGrid" style="margin-bottom:16px"></div>
+      <div class="tiny" style="margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Temi Scuri & OLED</div>
+      <div class="theme-grid" id="darkThemeGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ Tipografia Appunti</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:12px">Personalizza il font e la dimensione del testo quando scrivi o rileggi i tuoi appunti in anteprima.</p>
+      <div class="tiny" style="margin-bottom:6px;font-weight:700">Carattere</div>
+      <div class="opt-pills" id="noteFontOpts" style="margin-bottom:14px">
+        <button data-nfont="sans" onclick="applyNoteFont('sans')">Sans-Serif (Moderno)</button>
+        <button data-nfont="serif" onclick="applyNoteFont('serif')" style="font-family:Georgia,serif">Serif (Lettura libro)</button>
+        <button data-nfont="mono" onclick="applyNoteFont('mono')" style="font-family:monospace">Monospace (Tecnico)</button>
+      </div>
+      <div class="tiny" style="margin-bottom:6px;font-weight:700">Dimensione testo appunti</div>
+      <div class="opt-pills" id="noteSizeOpts">
+        <button data-nsize="md" onclick="applyNoteSize('md')">Normale</button>
+        <button data-nsize="lg" onclick="applyNoteSize('lg')">Comodo</button>
+        <button data-nsize="xl" onclick="applyNoteSize('xl')">Grande</button>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- Modal Cattura Rapida -->
+<div class="modal-bg" id="quickCaptureModal">
+  <div class="modal" style="max-width:480px">
+    <div class="weekline">
+      <h2 style="margin:0">⚡ Cattura rapida</h2>
+      <button class="ghost sm" onclick="closeQuickCapture()">✕</button>
+    </div>
+    <div class="qc-tabs">
+      <button class="active" id="qcTabFc" onclick="setQcTab('fc')">🃏 Flashcard lampo</button>
+      <button id="qcTabNote" onclick="setQcTab('note')">📝 Nota lampo</button>
+    </div>
+    <div id="qcFcPane" style="display:grid;gap:10px">
+      <div class="field"><label for="qcFcSub">Materia</label><select id="qcFcSub"></select></div>
+      <div class="field"><label for="qcFcFront">Domanda / Concetto</label><textarea id="qcFcFront" rows="2" placeholder="es. Definizione di limite"></textarea></div>
+      <div class="field"><label for="qcFcBack">Risposta / Formula</label><textarea id="qcFcBack" rows="3" placeholder="Scrivi la risposta o la spiegazione..."></textarea></div>
+    </div>
+    <div id="qcNotePane" style="display:none;gap:10px">
+      <div class="field"><label for="qcNoteTitle">Titolo appunto</label><input id="qcNoteTitle" placeholder="es. Appunto veloce"></div>
+      <div class="field"><label for="qcNoteBody">Contenuto (supporta Markdown)</label><textarea id="qcNoteBody" rows="4" placeholder="Annota un concetto al volo..."></textarea></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="qcNoteReview" checked style="width:auto"> Segna come <b>da rivedere</b> (ripasso tra 1 giorno)</label>
+    </div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="secondary" onclick="closeQuickCapture()">Annulla</button>
+      <button id="qcSaveBtn" onclick="saveQuickCapture()">Salva</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal salvataggio sessione timer -->
 <div class="modal-bg" id="saveSessionModal">
@@ -861,6 +1133,21 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent)}
     </div>
   </div>
 </div>
+
+<!-- Modal Ricerca Globale / Command Palette -->
+<div class="modal-bg" id="cmdModal" onclick="if(event.target===this)closeCmdPalette()">
+  <div class="modal cmd-modal">
+    <div class="cmd-input-wrap">
+      <span aria-hidden="true">🔍</span>
+      <input id="cmdInput" type="search" placeholder="Cerca appunti, flashcard, materie, esami o azioni..." autocomplete="off">
+      <button class="ghost sm" onclick="closeCmdPalette()" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="cmd-list" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- Foglio dedicato per Stampa / PDF pulito -->
+<div id="printSheet" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
 <div class="water-pill from-left" id="waterPill" role="button" tabindex="0" aria-label="Bevi l'acqua, clicca per nascondere"><span class="water-drop" aria-hidden="true">💧</span><span class="water-txt"><strong>Bevi l'acqua</strong><span>Clicca per nascondere</span></span></div>
@@ -926,15 +1213,74 @@ function loadTimer(){
 }
 function saveTimer(){ localStorage.setItem(TIMER_KEY, JSON.stringify(timer)); }
 
-// Theme
-function applyTheme(t){
-  document.documentElement.setAttribute('data-theme', t);
-  document.getElementById('themeToggleBtn').textContent = t==='dark' ? '☀️ Chiaro' : '🌙 Scuro';
-  document.getElementById('metaTheme').setAttribute('content', t==='dark' ? '#11131a' : '#f5f6f8');
-  localStorage.setItem(THEME_KEY, t);
+// Themes & Personalization
+const NOTE_FONT_KEY = 'studio-x1-notefont';
+const NOTE_SIZE_KEY = 'studio-x1-notesize';
+const LAST_LIGHT_KEY = 'studio-x1-last-light';
+const LAST_DARK_KEY = 'studio-x1-last-dark';
+const THEMES = [
+  { id:'light', name:'Chiaro Indaco', dark:false, bg:'#f5f6f8', panel:'#ffffff', accent:'#6657d9', tag:'Classico' },
+  { id:'sepia', name:'Seppia Lettura', dark:false, bg:'#f4ecd8', panel:'#fbf6e9', accent:'#9a5b25', tag:'Carta calda' },
+  { id:'sage', name:'Bosco Salvia', dark:false, bg:'#f1f5f1', panel:'#ffffff', accent:'#2d7a58', tag:'Rilassante' },
+  { id:'ocean', name:'Brezza Marina', dark:false, bg:'#eef4fa', panel:'#ffffff', accent:'#1d6fd6', tag:'Fresco' },
+  { id:'rose', name:'Tramonto Rosa', dark:false, bg:'#faf2f4', panel:'#ffffff', accent:'#c93b6b', tag:'Elegante' },
+  { id:'lavender', name:'Lavanda Soft', dark:false, bg:'#f4f2fa', panel:'#ffffff', accent:'#7c4dff', tag:'Pastello' },
+  { id:'dark', name:'Scuro Notte', dark:true, bg:'#11131a', panel:'#191c26', accent:'#8274f2', tag:'Classico' },
+  { id:'oled', name:'Nero OLED', dark:true, bg:'#000000', panel:'#0b0c10', accent:'#8b7cf6', tag:'iPhone OLED' },
+  { id:'midnight', name:'Notte Blu', dark:true, bg:'#0c1322', panel:'#131d33', accent:'#38bdf8', tag:'Profondo' },
+  { id:'nord', name:'Nordico', dark:true, bg:'#242933', panel:'#2e3440', accent:'#88c0d0', tag:'Artico' },
+  { id:'forest', name:'Foresta Scura', dark:true, bg:'#0e1713', panel:'#15221c', accent:'#34d399', tag:'Smeraldo' },
+  { id:'sunset', name:'Ambra & Grafite', dark:true, bg:'#181316', panel:'#221b1f', accent:'#f59e0b', tag:'Caldo' },
+  { id:'sakura-dark', name:'Sakura Night', dark:true, bg:'#17121b', panel:'#211a27', accent:'#f472b6', tag:'Neon soft' }
+];
+function getThemeMeta(id){ return THEMES.find(x=>x.id===id) || THEMES[0]; }
+function renderThemePicker(){
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const card = t => `<button class="theme-card ${t.id===cur?'active':''}" onclick="applyTheme('${t.id}')">
+    <div class="theme-swatch" style="background:${t.bg}">
+      <div class="theme-swatch-card" style="background:${t.panel}">
+        <span class="theme-swatch-dot" style="background:${t.accent}"></span>
+        <span style="height:5px;flex:1;border-radius:4px;background:${t.dark?'rgba(255,255,255,.22)':'rgba(0,0,0,.15)'}"></span>
+      </div>
+      <span style="width:16px;height:16px;border-radius:6px;background:${t.accent}"></span>
+    </div>
+    <div class="theme-name"><span>${t.name}</span>${t.id===cur?'<span style="color:var(--accent)">✓</span>':''}</div>
+    <span class="theme-tag">${t.tag}</span>
+  </button>`;
+  const lg = document.getElementById('lightThemeGrid'), dg = document.getElementById('darkThemeGrid');
+  if(lg) lg.innerHTML = THEMES.filter(t=>!t.dark).map(card).join('');
+  if(dg) dg.innerHTML = THEMES.filter(t=>t.dark).map(card).join('');
+  const lbl = document.getElementById('activeThemeLabel');
+  if(lbl) lbl.textContent = getThemeMeta(cur).name;
 }
+window.applyTheme = function applyTheme(t){
+  const meta = getThemeMeta(t);
+  document.documentElement.setAttribute('data-theme', meta.id);
+  document.documentElement.setAttribute('data-dark', meta.dark ? '1' : '0');
+  document.getElementById('themeToggleBtn').textContent = meta.dark ? '☀️ Chiaro' : '🌙 Scuro';
+  document.getElementById('metaTheme').setAttribute('content', meta.bg);
+  localStorage.setItem(THEME_KEY, meta.id);
+  localStorage.setItem(meta.dark ? LAST_DARK_KEY : LAST_LIGHT_KEY, meta.id);
+  renderThemePicker();
+};
+window.applyNoteFont = function applyNoteFont(f){
+  document.documentElement.setAttribute('data-note-font', f || 'sans');
+  localStorage.setItem(NOTE_FONT_KEY, f || 'sans');
+  document.querySelectorAll('#noteFontOpts button').forEach(b=>b.classList.toggle('active', b.dataset.nfont===(f||'sans')));
+};
+window.applyNoteSize = function applyNoteSize(sz){
+  document.documentElement.setAttribute('data-note-size', sz || 'md');
+  localStorage.setItem(NOTE_SIZE_KEY, sz || 'md');
+  document.querySelectorAll('#noteSizeOpts button').forEach(b=>b.classList.toggle('active', b.dataset.nsize===(sz||'md')));
+};
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-document.getElementById('themeToggleBtn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+applyNoteFont(localStorage.getItem(NOTE_FONT_KEY) || 'sans');
+applyNoteSize(localStorage.getItem(NOTE_SIZE_KEY) || 'md');
+document.getElementById('themeToggleBtn').onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-dark') === '1';
+  const next = isDark ? (localStorage.getItem(LAST_LIGHT_KEY) || 'light') : (localStorage.getItem(LAST_DARK_KEY) || 'dark');
+  applyTheme(next);
+};
 
 // Helpers
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
@@ -1051,15 +1397,29 @@ function render(){
     </div>`;
   }).join('') : '<div class="empty">Imposta la data d\'esame nelle tue Materie per vedere il countdown.</div>';
 
-  // Spaced Repetition Reviews
+  // Spaced Repetition Reviews (Flashcards + Appunti)
   const dueNotes = data.notes.filter(n=>n.reviewDate && n.reviewDate <= todayStr).sort((a,b)=>a.reviewDate.localeCompare(b.reviewDate));
-  document.getElementById('ovReviews').innerHTML = dueNotes.length ? dueNotes.map(n=>`<div class="item-box" style="padding:10px 12px">
-    <div>
-      <div style="font-weight:650">📝 ${esc(n.title)}</div>
-      <div class="tiny">Previsto: ${parseDate(n.reviewDate).toLocaleDateString('it-IT')}</div>
-    </div>
-    <button class="sm" onclick="jumpToNote('${n.id}')">Ripassa</button>
-  </div>`).join('') : '<div class="empty">Nessun appunto in scadenza oggi. Ottimo lavoro!</div>';
+  const dueFcCount = data.flashcards.filter(c=>!c.due || c.due <= todayStr).length;
+  const revItems = [];
+  if(dueFcCount){
+    revItems.push(`<div class="item-box" style="padding:10px 12px;border-color:var(--accent)">
+      <div>
+        <div style="font-weight:650">🃏 ${dueFcCount} flashcard da ripassare</div>
+        <div class="tiny">Coda di ripetizione spaziata di oggi</div>
+      </div>
+      <button class="sm" onclick="showTab('flashcards')">Ripassa</button>
+    </div>`);
+  }
+  dueNotes.forEach(n=>{
+    revItems.push(`<div class="item-box" style="padding:10px 12px">
+      <div>
+        <div style="font-weight:650">📝 ${esc(n.title)}</div>
+        <div class="tiny">Previsto: ${parseDate(n.reviewDate).toLocaleDateString('it-IT')}</div>
+      </div>
+      <button class="sm" onclick="jumpToNote('${n.id}')">Ripassa</button>
+    </div>`);
+  });
+  document.getElementById('ovReviews').innerHTML = revItems.length ? revItems.join('') : '<div class="empty">Nessun ripasso in scadenza oggi. Ottimo lavoro!</div>';
 
   // 2. MATERIE
   document.getElementById('genDailyGoal').value = dGoal ? (dGoal/60).toString().replace('.',',') : '';
@@ -1101,6 +1461,7 @@ function render(){
   }).join('') : '<div class="empty">Nessuna materia aggiunta.</div>';
 
   renderExamGoals();
+  renderExamCalendar();
   renderStats();
   renderGoals();
   renderBackupBanner();
@@ -1488,6 +1849,7 @@ window.openNote = id => {
   const ps = document.getElementById('paperStyle'); if(ps) ps.value = currentPaper;
   setNoteImage(n.image || '');
   updateReviewLabel(n.reviewDate);
+  setNoteTextMode('edit');
   setNoteMode('text');
 };
 function updateReviewLabel(d){
@@ -2120,35 +2482,62 @@ document.getElementById('addFcBtn').onclick = () => {
   document.getElementById('fcFront').value = ''; document.getElementById('fcBack').value = '';
   persist(); toast('Flashcard creata!');
 };
+let fcCramMode = false;
 document.getElementById('fcFilter').onchange = () => { fcIndex = 0; fcFlipped = false; renderFlashcards(); };
+window.toggleFcCram = () => { fcCramMode = !fcCramMode; fcIndex = 0; fcFlipped = false; renderFlashcards(); };
 function getFilteredFc(){
   const f = document.getElementById('fcFilter').value;
   return f && f !== 'all' ? data.flashcards.filter(c=>c.subjectId===f) : data.flashcards;
 }
+function getActiveFcQueue(cards){
+  const today = dateKey();
+  if(fcCramMode) return [...cards];
+  return cards.filter(c=>!c.due || c.due<=today).sort((a,b)=>(a.due||'').localeCompare(b.due||'') || (a.updatedAt||0)-(b.updatedAt||0));
+}
 function renderFlashcards(){
   const cards = getFilteredFc();
-  document.getElementById('fcCount').textContent = `${cards.length} carte (${cards.filter(c=>c.mastered).length} imparate)`;
   const today = dateKey();
-  const due = cards.filter(c=>!c.due || c.due<=today).sort((a,b)=>(a.due||'').localeCompare(b.due||'') || (a.updatedAt||0)-(b.updatedAt||0));
+  const dueOnly = cards.filter(c=>!c.due || c.due<=today);
+  const newCnt = cards.filter(c=>!(c.reps > 0)).length;
+  const mastCnt = cards.filter(c=>c.mastered).length;
+  const learnCnt = Math.max(0, cards.length - newCnt - mastCnt);
+  document.getElementById('fcCount').textContent = `${cards.length} carte (${mastCnt} imparate)`;
+
+  const srsBar = document.getElementById('fcSrsBar');
+  if(srsBar){
+    srsBar.innerHTML = `
+      <span class="pill ${dueOnly.length?'amber':'green'}">${dueOnly.length} da ripassare</span>
+      <span class="pill neutral">${newCnt} nuove</span>
+      <span class="pill neutral">${learnCnt} in studio</span>
+      <span class="pill green">${mastCnt} imparate</span>
+      <button class="${fcCramMode?'':'secondary'} sm" style="margin-left:auto" onclick="toggleFcCram()" title="Ripassa tutte le carte anche se non in scadenza">${fcCramMode?'⚡ Ripasso libero: ON':'Ripasso libero'}</button>`;
+  }
+
+  const queue = getActiveFcQueue(cards);
   const area = document.getElementById('fcStudyArea');
   if(!cards.length){
     area.innerHTML = '<div class="empty">Crea la tua prima flashcard per iniziare a ripassare.</div>';
-  } else if(!due.length){
-    const next = cards.map(c=>c.due).sort()[0];
-    area.innerHTML = `<div class="empty">Ripasso di oggi completato. Prossime carte il ${parseDate(next).toLocaleDateString('it-IT')}.</div>`;
+  } else if(!queue.length){
+    const next = cards.map(c=>c.due).filter(Boolean).sort()[0];
+    area.innerHTML = `<div class="empty">🎉 Ripasso di oggi completato!${next ? ` Prossime carte il ${parseDate(next).toLocaleDateString('it-IT')}.` : ''}<div style="margin-top:10px"><button class="secondary sm" onclick="toggleFcCram()">Avvia ripasso libero su tutte</button></div></div>`;
   } else {
-    const c = due[0];
+    if(fcIndex >= queue.length) fcIndex = 0;
+    const c = fcCramMode ? queue[fcIndex] : queue[0];
     const sub = data.subjects.find(s=>s.id===c.subjectId);
-    const btn = (q,cls,label) => `<button class="${cls} sm" onclick="rateFc('${c.id}',${q})">${label} · ${sm2(c,q).ivl ? sm2(c,q).ivl+'g' : 'oggi'}</button>`;
+    const btn = (q,cls,label,k) => `<button class="${cls} sm" onclick="rateFc('${c.id}',${q})">${label} · ${sm2(c,q).ivl ? sm2(c,q).ivl+'g' : 'oggi'}<span class="fc-kbd">${k}</span></button>`;
+    const badgeInfo = fcCramMode ? `Carta ${fcIndex+1}/${queue.length} · Ripasso libero` : `${queue.length} da ripassare oggi`;
     area.innerHTML = `
-      <div class="fc-stage" onclick="flipFc()">
-        <div class="fc-label">${fcFlipped ? 'Risposta' : 'Domanda'} · ${esc(sub?sub.name:'Generale')} (${due.length} da ripassare oggi)</div>
+      <div class="fc-stage" id="fcStageCard" data-cid="${c.id}">
+        <span class="fc-swipe-badge left">✕ Non la sapevo</span>
+        <span class="fc-swipe-badge right">✓ Bene</span>
+        <div class="fc-label">${fcFlipped ? 'Risposta' : 'Domanda'} · ${esc(sub?sub.name:'Generale')} (${badgeInfo})</div>
         <div class="fc-text">${esc(fcFlipped ? c.back : c.front)}</div>
-        <div class="tiny" style="margin-top:16px">Tocca la carta per girarla</div>
+        <div class="tiny" style="margin-top:16px">${fcFlipped ? 'Swipe ← Non la sapevo · Swipe → Bene (o tocca per girare)' : 'Tocca o premi Spazio per girare'}</div>
       </div>
       <div class="actions" style="margin-top:12px">${fcFlipped
-        ? btn(1,'danger','Non la sapevo') + btn(3,'secondary','Difficile') + btn(4,'success','Bene') + btn(5,'','Facile')
-        : '<button class="sm" onclick="flipFc()">Mostra risposta</button>'}</div>`;
+        ? btn(1,'danger','Non la sapevo','1') + btn(3,'secondary','Difficile','2') + btn(4,'success','Bene','3') + btn(5,'','Facile','4')
+        : '<button class="sm" onclick="flipFc()">Mostra risposta <span class="fc-kbd">Spazio</span></button>'}</div>`;
+    initFcSwipe(c.id);
   }
   document.getElementById('fcList').innerHTML = cards.length ? cards.map(c=>{
     const sub = data.subjects.find(s=>s.id===c.subjectId);
@@ -2178,8 +2567,24 @@ window.rateFc = (id,q) => {
   Object.assign(c, sm2(c,q));
   const d = new Date(); d.setDate(d.getDate()+c.ivl);
   c.due = dateKey(d); c.mastered = c.ivl >= 21; c.updatedAt = Date.now();
+  if(fcCramMode) fcIndex++;
   fcFlipped = false; persist();
 };
+// Keyboard shortcuts for Flashcards SRS (Space to flip, 1-4 to rate)
+window.addEventListener('keydown', e => {
+  if(!document.getElementById('flashcards')?.classList.contains('active')) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+  if(document.querySelector('.modal-bg.open')) return;
+  const queue = getActiveFcQueue(getFilteredFc());
+  if(!queue.length) return;
+  const c = fcCramMode ? queue[fcIndex % queue.length] : queue[0];
+  if(e.code === 'Space'){ e.preventDefault(); flipFc(); }
+  else if(fcFlipped && ['1','2','3','4'].includes(e.key)){
+    e.preventDefault();
+    const map = {'1':1,'2':3,'3':4,'4':5};
+    rateFc(c.id, map[e.key]);
+  }
+});
 window.delFc = id => { if(!confirm('Eliminare questa flashcard?')) return; data.flashcards = data.flashcards.filter(x=>x.id!==id); persist(); };
 
 // ==================== LIBRETTO UNIVERSITARIO ====================
@@ -2814,6 +3219,536 @@ function renderBackupBanner(){
 // Init
 renderDraftDays();
 render();
+
+// ==================== MARKDOWN PREVIEW & SELECTION TO FLASHCARD ====================
+let noteTextMode = 'edit';
+function renderMarkdown(md){
+  let s = esc(md || '').replace(/\r\n?/g, '\n');
+  const codeBlocks = [];
+  s = s.replace(/```([\s\S]*?)```/g, (_, code) => {
+    codeBlocks.push(`<pre><code>${code.replace(/^\n|\n$/g,'')}</code></pre>`);
+    return `%%CB_${codeBlocks.length-1}%%`;
+  });
+  const lines = s.split('\n');
+  let out = [], inUl = false, inOl = false;
+  const closeLists = () => {
+    if(inUl){ out.push('</ul>'); inUl = false; }
+    if(inOl){ out.push('</ol>'); inOl = false; }
+  };
+  const inline = t => t
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/==([^=]+)==/g, '<mark>$1</mark>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+    .replace(/(^|[^\w*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+
+  for(const raw of lines){
+    const l = raw.trim();
+    if(/^%%CB_\d+%%$/.test(l)){ closeLists(); out.push(l); continue; }
+    if(!l){ closeLists(); continue; }
+    if(/^---+$/.test(l)){ closeLists(); out.push('<hr>'); continue; }
+    let m;
+    if((m = l.match(/^(#{1,3})\s+(.*)$/))){
+      closeLists();
+      const lvl = m[1].length;
+      out.push(`<h${lvl}>${inline(m[2])}</h${lvl}>`);
+    } else if((m = l.match(/^&gt;\s?(.*)$/))){
+      closeLists();
+      out.push(`<blockquote>${inline(m[1])}</blockquote>`);
+    } else if((m = l.match(/^[-*]\s+\[( |x|X)\]\s+(.*)$/))){
+      if(inOl){ out.push('</ol>'); inOl = false; }
+      if(!inUl){ out.push('<ul>'); inUl = true; }
+      const checked = m[1].toLowerCase() === 'x';
+      out.push(`<li class="md-check">${checked?'☑':'☐'} ${checked?`<s style="opacity:.65">${inline(m[2])}</s>`:inline(m[2])}</li>`);
+    } else if((m = l.match(/^[-*]\s+(.*)$/))){
+      if(inOl){ out.push('</ol>'); inOl = false; }
+      if(!inUl){ out.push('<ul>'); inUl = true; }
+      out.push(`<li>${inline(m[1])}</li>`);
+    } else if((m = l.match(/^\d+\.\s+(.*)$/))){
+      if(inUl){ out.push('</ul>'); inUl = false; }
+      if(!inOl){ out.push('<ol>'); inOl = true; }
+      out.push(`<li>${inline(m[1])}</li>`);
+    } else {
+      closeLists();
+      out.push(`<p>${inline(l)}</p>`);
+    }
+  }
+  closeLists();
+  let res = out.join('');
+  codeBlocks.forEach((b, i) => { res = res.replace(`%%CB_${i}%%`, b); });
+  return res || '<div class="empty">Nessun testo da visualizzare in anteprima.</div>';
+}
+window.setNoteTextMode = mode => {
+  noteTextMode = mode;
+  const ta = document.getElementById('noteBodyInput');
+  const pv = document.getElementById('noteMdPreview');
+  const fmt = document.getElementById('mdFmtTools');
+  document.getElementById('mdEditBtn').classList.toggle('active', mode==='edit');
+  document.getElementById('mdPreviewBtn').classList.toggle('active', mode==='preview');
+  if(mode === 'preview'){
+    pv.innerHTML = renderMarkdown(ta.value);
+    ta.style.display = 'none'; pv.style.display = 'block';
+    if(fmt) fmt.style.display = 'none';
+  } else {
+    ta.style.display = 'block'; pv.style.display = 'none';
+    if(fmt) fmt.style.display = 'inline-flex';
+  }
+};
+window.mdWrap = (before, after, ph) => {
+  const ta = document.getElementById('noteBodyInput'); if(!ta) return;
+  const st = ta.selectionStart, en = ta.selectionEnd;
+  const sel = ta.value.slice(st, en) || ph;
+  ta.value = ta.value.slice(0, st) + before + sel + after + ta.value.slice(en);
+  ta.focus();
+  ta.setSelectionRange(st + before.length, st + before.length + sel.length);
+};
+window.selectionToFlashcard = () => {
+  let sel = '';
+  const ta = document.getElementById('noteBodyInput');
+  if(noteTextMode === 'edit' && ta && ta.selectionEnd > ta.selectionStart){
+    sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
+  } else {
+    sel = String(window.getSelection ? window.getSelection() : '').trim();
+  }
+  if(!sel){
+    toast('Seleziona prima una frase o un concetto nel testo dell\'appunto.');
+    return;
+  }
+  let front = sel, back = '';
+  const nlIdx = sel.indexOf('\n');
+  const sepMatch = sel.match(/^(.{3,90}?)(?:\s*[:—–]\s+)(.+)$/);
+  if(nlIdx > 0){
+    front = sel.slice(0, nlIdx).trim();
+    back = sel.slice(nlIdx+1).trim();
+  } else if(sepMatch){
+    front = sepMatch[1].trim();
+    back = sepMatch[2].trim();
+  } else {
+    const title = document.getElementById('noteTitleInput')?.value.trim() || '';
+    front = title ? `${title}: cosa ricordare?` : 'Concetto da ricordare';
+    back = sel;
+  }
+  openQuickCapture('fc', { front, back });
+};
+
+// ==================== CALENDARIO & TIMELINE APPELLI ====================
+let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), calSelectedDay = '';
+const calPrev = document.getElementById('calPrevBtn'), calNext = document.getElementById('calNextBtn');
+if(calPrev) calPrev.onclick = () => { calViewMonth--; if(calViewMonth<0){ calViewMonth=11; calViewYear--; } calSelectedDay=''; renderExamCalendar(); };
+if(calNext) calNext.onclick = () => { calViewMonth++; if(calViewMonth>11){ calViewMonth=0; calViewYear++; } calSelectedDay=''; renderExamCalendar(); };
+
+window.quickLogExamFromTimeline = (name, cfu, date) => {
+  showTab('grades');
+  document.getElementById('exName').value = name || '';
+  if(cfu) document.getElementById('exCfu').value = cfu;
+  if(date) document.getElementById('exDate').value = date;
+  document.getElementById('exName').focus();
+  toast('Compila il voto o seleziona Idoneità per registrarlo nel libretto.');
+};
+
+function renderExamCalendar(){
+  const grid = document.getElementById('examCalGrid');
+  const tl = document.getElementById('examTimeline');
+  const lbl = document.getElementById('calMonthLabel');
+  const det = document.getElementById('calDayDetail');
+  if(!grid || !tl) return;
+
+  const todayStr = dateKey();
+  const eventsByDate = {};
+  const addEv = (d, ev) => { if(!d) return; (eventsByDate[d] = eventsByDate[d] || []).push(ev); };
+
+  data.subjects.filter(s=>s.examDate).forEach(s=>{
+    addEv(s.examDate, { kind:'planned', name:s.name, color:s.color, cfu:s.cfu, date:s.examDate, sub:s });
+  });
+  data.exams.filter(e=>e.date).forEach(e=>{
+    addEv(e.date, { kind:'passed', name:e.name, color:'#16a34a', cfu:e.cfu, vote:e.vote, date:e.date });
+  });
+
+  const first = new Date(calViewYear, calViewMonth, 1);
+  lbl.textContent = first.toLocaleDateString('it-IT', { month:'long', year:'numeric' });
+  const daysInMonth = new Date(calViewYear, calViewMonth+1, 0).getDate();
+  const startDow = (first.getDay() + 6) % 7; // Mon=0
+
+  let cells = ['L','M','M','G','V','S','D'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++) cells += '<div class="cal-day empty"></div>';
+  for(let d=1; d<=daysInMonth; d++){
+    const key = `${calViewYear}-${String(calViewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs = eventsByDate[key] || [];
+    const cls = ['cal-day'];
+    if(key === todayStr) cls.push('today');
+    if(evs.length) cls.push('has-ev');
+    if(key === calSelectedDay) cls.push('selected');
+    const dots = evs.length ? `<div class="cal-dots">${evs.slice(0,3).map(e=>`<i style="background:${e.color}"></i>`).join('')}</div>` : '';
+    cells += `<div class="${cls.join(' ')}" ${evs.length?`onclick="selectCalDay('${key}')"`:''}><span>${d}</span>${dots}</div>`;
+  }
+  grid.innerHTML = cells;
+
+  if(calSelectedDay && eventsByDate[calSelectedDay]){
+    det.style.display = 'block';
+    det.innerHTML = `<div style="font-weight:700;margin-bottom:4px">${parseDate(calSelectedDay).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</div>` +
+      eventsByDate[calSelectedDay].map(e=>`<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><i class="dot" style="background:${e.color}"></i><span><b>${esc(e.name)}</b> ${e.kind==='passed' ? `· Superato (${e.vote==='ID'?'Idoneo':e.vote})` : `· Appello${e.cfu?` (${e.cfu} CFU)`:''}`}</span></div>`).join('');
+  } else if(det){
+    det.style.display = 'none';
+  }
+
+  // Chronological Timeline (upcoming exams + recent passed exams)
+  const upcoming = data.subjects.filter(s=>s.examDate).map(s=>({
+    kind:'planned', date:s.examDate, name:s.name, color:s.color, cfu:s.cfu,
+    diff: daysBetween(todayStr, s.examDate),
+    studied: sumMins(data.sessions.filter(x=>x.subjectId===s.id)),
+    target: s.targetMin || (s.cfu ? s.cfu*25*60 : 0),
+    sylPct: (s.syllabus&&s.syllabus.length) ? Math.round(s.syllabus.filter(x=>x.done).length/s.syllabus.length*100) : null
+  })).sort((a,b)=>a.date.localeCompare(b.date));
+
+  const passed = [...data.exams].filter(e=>e.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0, 4).map(e=>({
+    kind:'passed', date:e.date, name:e.name, color:'#16a34a', cfu:e.cfu, vote:e.vote
+  }));
+
+  const itemsHtml = [];
+  upcoming.forEach(u=>{
+    const badgeCls = u.diff < 0 ? 'neutral' : (u.diff <= 7 ? 'red' : (u.diff <= 21 ? 'amber' : 'green'));
+    const badgeTxt = u.diff < 0 ? `${Math.abs(u.diff)}g fa` : (u.diff === 0 ? 'OGGI!' : `tra ${u.diff}g`);
+    const metaParts = [parseDate(u.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'})];
+    if(u.cfu) metaParts.push(`${u.cfu} CFU`);
+    if(u.target) metaParts.push(`${fmtHM(u.studied)} / ${fmtHM(u.target)}`);
+    else if(u.studied) metaParts.push(`Studiate: ${fmtHM(u.studied)}`);
+    if(u.sylPct !== null) metaParts.push(`Prog. ${u.sylPct}%`);
+    const logBtn = u.diff <= 0 ? `<button class="secondary sm" onclick="quickLogExamFromTimeline('${esc(u.name).replace(/'/g,"\\'")}',${u.cfu||0},'${u.date}')">→ Libretto</button>` : '';
+    itemsHtml.push(`<div class="tl-item" style="--tl-col:${u.color}">
+      <div>
+        <div style="font-weight:700">${esc(u.name)}</div>
+        <div class="tiny">${metaParts.join(' · ')}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">${logBtn}<span class="pill ${badgeCls}">${badgeTxt}</span></div>
+    </div>`);
+  });
+  passed.forEach(p=>{
+    const vLbl = p.vote === 'ID' ? 'Idoneo' : p.vote;
+    itemsHtml.push(`<div class="tl-item passed" style="--tl-col:#16a34a">
+      <div>
+        <div style="font-weight:650">✓ ${esc(p.name)}</div>
+        <div class="tiny">${parseDate(p.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'})} · ${p.cfu} CFU · Superato</div>
+      </div>
+      <span class="pill green">${vLbl}</span>
+    </div>`);
+  });
+
+  tl.innerHTML = itemsHtml.length ? itemsHtml.join('') : '<div class="empty">Imposta una data d\'esame nelle Materie o registra un esame nel Libretto per popolare la timeline.</div>';
+}
+window.selectCalDay = key => { calSelectedDay = calSelectedDay === key ? '' : key; renderExamCalendar(); };
+
+// ==================== CATTURA RAPIDA (QUICK CAPTURE) ====================
+let qcActiveTab = 'fc';
+window.setQcTab = tab => {
+  qcActiveTab = tab;
+  document.getElementById('qcTabFc').classList.toggle('active', tab==='fc');
+  document.getElementById('qcTabNote').classList.toggle('active', tab==='note');
+  document.getElementById('qcFcPane').style.display = tab==='fc' ? 'grid' : 'none';
+  document.getElementById('qcNotePane').style.display = tab==='note' ? 'grid' : 'none';
+};
+window.openQuickCapture = (tab='fc', prefill={}) => {
+  const sel = document.getElementById('qcFcSub');
+  sel.innerHTML = data.subjects.length
+    ? data.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')
+    : '<option value="">Generale</option>';
+  const curSub = timer.subjectId || document.getElementById('timerSubject')?.value || '';
+  if(curSub && data.subjects.some(s=>s.id===curSub)) sel.value = curSub;
+
+  document.getElementById('qcFcFront').value = prefill.front || '';
+  document.getElementById('qcFcBack').value = prefill.back || '';
+  const subName = (data.subjects.find(s=>s.id===sel.value)||{}).name || '';
+  document.getElementById('qcNoteTitle').value = prefill.title || (subName ? `${subName} · Nota rapida` : '');
+  document.getElementById('qcNoteBody').value = prefill.body || '';
+  document.getElementById('qcNoteReview').checked = true;
+
+  setQcTab(tab);
+  document.getElementById('quickCaptureModal').classList.add('open');
+  setTimeout(() => {
+    const focusEl = tab==='fc' ? (prefill.front && !prefill.back ? 'qcFcBack' : 'qcFcFront') : 'qcNoteBody';
+    document.getElementById(focusEl)?.focus();
+  }, 40);
+};
+window.closeQuickCapture = () => document.getElementById('quickCaptureModal').classList.remove('open');
+window.saveQuickCapture = () => {
+  if(qcActiveTab === 'fc'){
+    const subjectId = document.getElementById('qcFcSub').value;
+    const front = document.getElementById('qcFcFront').value.trim();
+    const back = document.getElementById('qcFcBack').value.trim();
+    if(!front || !back){ toast('Inserisci sia domanda che risposta.'); return; }
+    data.flashcards.push({ id:uid(), subjectId, front, back, mastered:false, updatedAt:Date.now() });
+    persist(); closeQuickCapture(); toast('⚡ Flashcard salvata!');
+  } else {
+    const title = document.getElementById('qcNoteTitle').value.trim() || 'Nota rapida';
+    const body = document.getElementById('qcNoteBody').value.trim();
+    if(!body){ toast('Scrivi qualcosa nella nota.'); return; }
+    const wantRev = document.getElementById('qcNoteReview').checked;
+    let reviewDate = '';
+    if(wantRev){ const d = new Date(); d.setDate(d.getDate()+1); reviewDate = dateKey(d); }
+    data.notes.push({
+      id:uid(), folderId:currentFolderId || 'root', title, body,
+      tags: wantRev ? ['da rivedere'] : [], strokes:[], image:'', reviewDate, updatedAt:Date.now()
+    });
+    persist(); closeQuickCapture(); toast('⚡ Nota salvata negli appunti!');
+  }
+};
+window.addEventListener('keydown', e => {
+  if(e.altKey && e.key.toLowerCase() === 'q'){ e.preventDefault(); openQuickCapture('fc'); }
+  if(e.key === 'Escape' && document.getElementById('quickCaptureModal')?.classList.contains('open')) closeQuickCapture();
+});
+
+
+// ==================== FLASHCARD NATURAL SWIPE (iOS & DESKTOP) ====================
+function initFcSwipe(cardId){
+  const el = document.getElementById('fcStageCard');
+  if(!el) return;
+  const bLeft = el.querySelector('.fc-swipe-badge.left');
+  const bRight = el.querySelector('.fc-swipe-badge.right');
+  let sx = 0, sy = 0, dx = 0, tracking = false, moved = false;
+
+  el.addEventListener('pointerdown', e => {
+    if(e.button > 0) return;
+    sx = e.clientX; sy = e.clientY; dx = 0; tracking = true; moved = false;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if(!tracking) return;
+    const curDx = e.clientX - sx, curDy = e.clientY - sy;
+    if(!moved && Math.abs(curDy) > 18 && Math.abs(curDy) > Math.abs(curDx)){
+      tracking = false; return; // vertical scroll
+    }
+    if(Math.abs(curDx) > 8) moved = true;
+    if(!fcFlipped || !moved) return;
+    dx = curDx;
+    el.classList.add('swiping');
+    el.style.transform = `translateX(${dx}px) rotate(${dx * 0.035}deg)`;
+    const prog = Math.min(1, Math.abs(dx) / 85);
+    if(dx > 0){ bRight.style.opacity = prog; bLeft.style.opacity = 0; }
+    else { bLeft.style.opacity = prog; bRight.style.opacity = 0; }
+  });
+  const finish = () => {
+    if(!tracking) return;
+    tracking = false;
+    el.classList.remove('swiping');
+    if(!moved){
+      flipFc();
+      return;
+    }
+    if(fcFlipped && Math.abs(dx) >= 85){
+      const dir = dx > 0 ? 1 : -1;
+      el.style.transition = 'transform .2s ease-out, opacity .2s ease-out';
+      el.style.transform = `translateX(${dir * 320}px) rotate(${dir * 12}deg)`;
+      el.style.opacity = '0';
+      setTimeout(() => rateFc(cardId, dir > 0 ? 4 : 1), 170);
+    } else {
+      el.style.transform = '';
+      if(bLeft) bLeft.style.opacity = 0;
+      if(bRight) bRight.style.opacity = 0;
+    }
+  };
+  el.addEventListener('pointerup', finish);
+  el.addEventListener('pointercancel', finish);
+}
+
+// ==================== RICERCA GLOBALE & AZIONI RAPIDE (Ctrl+K / 🔍) ====================
+let cmdItems = [], cmdSelIdx = 0;
+window.openCmdPalette = () => {
+  const m = document.getElementById('cmdModal');
+  const inp = document.getElementById('cmdInput');
+  if(!m || !inp) return;
+  inp.value = ''; cmdSelIdx = 0;
+  m.classList.add('open');
+  renderCmdResults('');
+  setTimeout(() => inp.focus(), 40);
+};
+window.closeCmdPalette = () => {
+  document.getElementById('cmdModal')?.classList.remove('open');
+};
+function runCmd(idx){
+  const it = cmdItems[idx];
+  if(!it) return;
+  closeCmdPalette();
+  it.run();
+}
+window.runCmd = runCmd;
+function renderCmdResults(rawQ){
+  const q = (rawQ || '').trim().toLowerCase();
+  const res = document.getElementById('cmdResults');
+  if(!res) return;
+  cmdItems = [];
+  const sections = [];
+
+  const quickActions = [
+    { icon:'⚡', title:'Cattura rapida (Nota / Flashcard)', sub:'Salva al volo senza interrompere lo studio', run:()=>openQuickCapture('fc') },
+    { icon:'📝', title:'Nuovo appunto', sub:'Crea un nuovo appunto nella cartella corrente', run:()=>{ showTab('notes'); document.getElementById('newNoteBtn').click(); } },
+    { icon:'⏱️', title:'Vai al Timer / Oggi', sub:'Panoramica, timer e calendario appelli', run:()=>showTab('overview') },
+    { icon:'🃏', title:'Avvia ripasso Flashcard', sub:'Ripetizione spaziata stile Anki', run:()=>showTab('flashcards') },
+    { icon:'🎓', title:'Apri Libretto universitario', sub:'Medie, idoneità, CFU e simulatore', run:()=>showTab('grades') },
+    { icon:'🎨', title:'Personalizza tema e font', sub:'13 temi inclusi OLED e Seppia', run:()=>showTab('customize') },
+    { icon:'🖨️', title:'Stampa / Esporta PDF Libretto', sub:'Riepilogo pulito pronto per PDF', run:()=>printGradesReport() }
+  ];
+  const matchedActions = q ? quickActions.filter(a => (a.title+' '+a.sub).toLowerCase().includes(q)) : quickActions.slice(0, 5);
+  if(matchedActions.length) sections.push({ label:'Azioni rapide', items:matchedActions });
+
+  if(q){
+    const mNotes = data.notes.filter(n =>
+      (n.title||'').toLowerCase().includes(q) ||
+      (n.body||'').toLowerCase().includes(q) ||
+      (n.tags||[]).some(t=>t.toLowerCase().includes(q))
+    ).slice(0, 8).map(n => ({
+      icon:'📝', title:n.title || 'Senza titolo',
+      sub:(n.tags&&n.tags.length ? '#'+n.tags.join(' #')+' · ' : '') + (n.body||'').replace(/\s+/g,' ').slice(0, 60),
+      run:()=>jumpToNote(n.id)
+    }));
+    if(mNotes.length) sections.push({ label:`Appunti (${mNotes.length})`, items:mNotes });
+
+    const mFc = data.flashcards.filter(c =>
+      (c.front||'').toLowerCase().includes(q) || (c.back||'').toLowerCase().includes(q)
+    ).slice(0, 6).map(c => {
+      const s = data.subjects.find(x=>x.id===c.subjectId);
+      return {
+        icon:'🃏', title:c.front,
+        sub:`${s?s.name:'Generale'} · ${(c.back||'').slice(0,55)}`,
+        run:()=>{ showTab('flashcards'); if(c.subjectId){ document.getElementById('fcFilter').value = c.subjectId; renderFlashcards(); } }
+      };
+    });
+    if(mFc.length) sections.push({ label:`Flashcard (${mFc.length})`, items:mFc });
+
+    const mSubs = data.subjects.filter(s => (s.name||'').toLowerCase().includes(q)).slice(0, 6).map(s => ({
+      icon:'📚', title:s.name,
+      sub:(s.cfu?`${s.cfu} CFU`:'') + (s.examDate ? ` · Appello ${parseDate(s.examDate).toLocaleDateString('it-IT')}` : ''),
+      run:()=>showTab('subjects')
+    }));
+    if(mSubs.length) sections.push({ label:`Materie (${mSubs.length})`, items:mSubs });
+
+    const mEx = data.exams.filter(e => (e.name||'').toLowerCase().includes(q)).slice(0, 6).map(e => ({
+      icon:'🎓', title:e.name,
+      sub:`${e.vote==='ID'?'Idoneo':e.vote} · ${e.cfu} CFU`,
+      run:()=>showTab('grades')
+    }));
+    if(mEx.length) sections.push({ label:`Libretto (${mEx.length})`, items:mEx });
+  }
+
+  let htmlOut = '';
+  sections.forEach(sec => {
+    htmlOut += `<div class="cmd-sec">${sec.label}</div>`;
+    sec.items.forEach(it => {
+      const idx = cmdItems.length;
+      cmdItems.push(it);
+      htmlOut += `<button class="cmd-item ${idx===cmdSelIdx?'sel':''}" onclick="runCmd(${idx})">
+        <div style="min-width:0">
+          <div style="font-weight:650">${it.icon} ${esc(it.title)}</div>
+          ${it.sub ? `<div class="cmd-item-sub">${esc(it.sub)}</div>` : ''}
+        </div>
+        <span class="tiny">↵</span>
+      </button>`;
+    });
+  });
+  res.innerHTML = htmlOut || '<div class="empty">Nessun risultato trovato.</div>';
+}
+const cmdInp = document.getElementById('cmdInput');
+if(cmdInp){
+  cmdInp.addEventListener('input', e => { cmdSelIdx = 0; renderCmdResults(e.target.value); });
+  cmdInp.addEventListener('keydown', e => {
+    if(!cmdItems.length) return;
+    if(e.key === 'ArrowDown'){ e.preventDefault(); cmdSelIdx = (cmdSelIdx + 1) % cmdItems.length; renderCmdResults(cmdInp.value); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); cmdSelIdx = (cmdSelIdx - 1 + cmdItems.length) % cmdItems.length; renderCmdResults(cmdInp.value); }
+    else if(e.key === 'Enter'){ e.preventDefault(); runCmd(cmdSelIdx); }
+  });
+}
+window.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+    e.preventDefault();
+    if(document.getElementById('cmdModal')?.classList.contains('open')) closeCmdPalette();
+    else openCmdPalette();
+  } else if(e.key === 'Escape' && document.getElementById('cmdModal')?.classList.contains('open')){
+    closeCmdPalette();
+  }
+});
+
+// ==================== STAMPA / ESPORTAZIONE PDF PULITA ====================
+function buildNotePrintHtml(){
+  const title = document.getElementById('noteTitleInput')?.value.trim() || 'Appunto';
+  const tags = parseTags(document.getElementById('noteTagsInput')?.value || '');
+  const body = document.getElementById('noteBodyInput')?.value || '';
+  const bodyHtml = body.trim() ? `<div class="pr-body">${renderMarkdown(body)}</div>` : '';
+  let drawingHtml = '';
+  if((strokes && strokes.length) || noteImgEl){
+    const W = 1000, H = 620, tmp = document.createElement('canvas');
+    tmp.width = W * 2; tmp.height = H * 2;
+    const tctx = tmp.getContext('2d');
+    tctx.setTransform(2, 0, 0, 2, 0, 0);
+    renderArtwork(tctx, W, H, currentPaper);
+    drawingHtml = `<img class="pr-img" src="${tmp.toDataURL('image/png')}" alt="Disegno appunto">`;
+  }
+  const todayTxt = new Date().toLocaleDateString('it-IT', { day:'numeric', month:'long', year:'numeric' });
+  return `<div class="pr-head">
+    <div>
+      <h1 class="pr-title">${esc(title)}</h1>
+      <div class="pr-meta">${todayTxt}${tags.length ? ' · ' + tags.map(t=>'#'+esc(t)).join(' ') : ''}</div>
+    </div>
+    <div class="pr-brand">Studio-X1 // 3.3</div>
+  </div>${bodyHtml}${drawingHtml || (!bodyHtml ? '<p style="color:#666">Appunto vuoto.</p>' : '')}`;
+}
+function buildGradesPrintHtml(){
+  const totCourse = data.settings.courseCfu || 180;
+  let sumCfuTotal = 0, sumCfuGraded = 0, sumWeighted = 0, sumVotes = 0, gradedCount = 0;
+  data.exams.forEach(e=>{
+    sumCfuTotal += e.cfu;
+    if(isIdoneita(e.vote)) return;
+    const v = voteNum(e.vote);
+    sumCfuGraded += e.cfu; sumWeighted += v*e.cfu; sumVotes += v; gradedCount++;
+  });
+  const wAvg = sumCfuGraded ? sumWeighted / sumCfuGraded : 0;
+  const aAvg = gradedCount ? sumVotes / gradedCount : 0;
+  const base = wAvg * 110 / 30;
+  const sorted = [...data.exams].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const rows = sorted.map(e => `<tr>
+    <td><b>${esc(e.name)}</b></td>
+    <td>${e.date ? parseDate(e.date).toLocaleDateString('it-IT') : '—'}</td>
+    <td>${e.cfu} CFU</td>
+    <td><span class="pr-badge">${isIdoneita(e.vote) ? 'Idoneo' : esc(e.vote)}</span></td>
+  </tr>`).join('');
+  return `<div class="pr-head">
+    <div>
+      <h1 class="pr-title">Libretto Universitario</h1>
+      <div class="pr-meta">Esportato il ${new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})} · ${data.exams.length} esami registrati</div>
+    </div>
+    <div class="pr-brand">Studio-X1 // 3.3</div>
+  </div>
+  <div class="pr-metrics">
+    <div class="pr-metric"><small>Media ponderata</small><strong>${wAvg.toFixed(2).replace('.',',')} / 30</strong></div>
+    <div class="pr-metric"><small>Media aritmetica</small><strong>${aAvg.toFixed(2).replace('.',',')} / 30</strong></div>
+    <div class="pr-metric"><small>Base di laurea</small><strong>${base.toFixed(1).replace('.',',')} / 110</strong></div>
+    <div class="pr-metric"><small>CFU completati</small><strong>${sumCfuTotal} / ${totCourse}</strong></div>
+  </div>
+  ${sorted.length ? `<table class="pr-table"><thead><tr><th>Esame</th><th>Data</th><th>CFU</th><th>Esito</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>Nessun esame registrato nel libretto.</p>'}`;
+}
+window.printCurrentNote = () => {
+  const sheet = document.getElementById('printSheet');
+  if(!sheet) return;
+  sheet.innerHTML = buildNotePrintHtml();
+  window.print();
+};
+window.printGradesReport = () => {
+  const sheet = document.getElementById('printSheet');
+  if(!sheet) return;
+  sheet.innerHTML = buildGradesPrintHtml();
+  window.print();
+};
+window.addEventListener('beforeprint', () => {
+  const sheet = document.getElementById('printSheet');
+  if(!sheet || sheet.innerHTML.trim()) return;
+  if(openNoteId && document.getElementById('notes')?.classList.contains('active')){
+    sheet.innerHTML = buildNotePrintHtml();
+  } else {
+    sheet.innerHTML = buildGradesPrintHtml();
+  }
+});
+window.addEventListener('afterprint', () => {
+  const sheet = document.getElementById('printSheet');
+  if(sheet) sheet.innerHTML = '';
+});
+
 </script>
 <style id="ios">
 :root,[data-theme="light"]{--bg:#f2f2f7;--panel:#fff;--panel2:#efeff4;--line:#e3e3e8;--muted:#6c6c70;--shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -2853,11 +3788,12 @@ body:has(#notes.active #noteEditorView[style*="grid"]) :is(.tabs,.top){display:n
 const $=id=>document.getElementById(id);
 const icon=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const tabs=[['overview','Oggi','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['subjects','Materie','M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 18h15'],['notes','Appunti','M5 3h10l4 4v14H5zM8 11h8M8 15h8'],['flashcards','Ripasso','M7 7h13v13H7zM4 16V4h12'],['more','Altro','M5 12h.01M12 12h.01M19 12h.01']];
-const titles={overview:'Oggi',subjects:'Materie',notes:'Appunti',flashcards:'Ripasso',more:'Altro',goals:'Obiettivi',grades:'Libretto',history:'Storico'};
-const sub=['goals','grades','history'];
+const titles={overview:'Oggi',subjects:'Materie',notes:'Appunti',flashcards:'Ripasso',more:'Altro',goals:'Obiettivi',grades:'Libretto',history:'Storico',customize:'Personalizza'};
+const sub=['goals','grades','history','customize'];
 
 const more=document.createElement('section'); more.className='view'; more.id='more';
-more.innerHTML=sub.map(id=>`<button class="row" data-go="${id}">${id==='history'?'Storico e backup':titles[id]}<span aria-hidden="true">›</span></button>`).join('');
+const moreLabels={goals:'Obiettivi',grades:'Libretto',history:'Storico e backup',customize:'🎨 Personalizza (Temi & Font)'};
+more.innerHTML=sub.map(id=>`<button class="row" data-go="${id}">${moreLabels[id]||titles[id]}<span aria-hidden="true">›</span></button>`).join('');
 document.querySelector('.shell').appendChild(more);
 more.onclick=e=>{const b=e.target.closest('[data-go]'); if(b) showTab(b.dataset.go);};
 
