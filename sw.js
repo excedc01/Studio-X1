@@ -1,6 +1,6 @@
 // Service worker di Studio-X1: cache "network-first" (si aggiorna da solo quando sei online,
 // funziona offline quando non c'è rete). Cambia CACHE_VERSION per forzare un aggiornamento.
-const CACHE_VERSION = 'studio-x1-v2';
+const CACHE_VERSION = 'studio-x1-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
