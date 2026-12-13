@@ -3218,9 +3218,6 @@ function renderBackupBanner(){
   }).catch(() => { status.textContent = 'Modalità offline non disponibile: carica anche sw.js e manifest.webmanifest accanto a index.html.'; });
 })();
 
-// Init
-renderDraftDays();
-render();
 
 // ==================== MARKDOWN PREVIEW & SELECTION TO FLASHCARD ====================
 let noteTextMode = 'edit';
@@ -3750,6 +3747,10 @@ window.addEventListener('afterprint', () => {
   const sheet = document.getElementById('printSheet');
   if(sheet) sheet.innerHTML = '';
 });
+
+// Init (alla fine, dopo che tutte le variabili let/const sono dichiarate)
+renderDraftDays();
+render();
 
 </script>
 <style id="ios">
